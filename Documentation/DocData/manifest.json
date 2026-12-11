@@ -1,0 +1,964 @@
+{
+  "schemaVersion": 1,
+  "name": "CyTools_AnimStudio",
+  "version": "0.3.0",
+  "defaultLocale": "en",
+  "locales": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "fr",
+      "label": "Français"
+    }
+  ],
+  "aliases": {},
+  "pages": [
+    {
+      "id": "automation",
+      "title": "CLI and MCP automation",
+      "section": "User guide",
+      "description": "Use the same operations through the native Core transports.",
+      "parent": "overview",
+      "order": 7,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"operations\">Discover operations<a class=\"heading-anchor\" href=\"#/en/automation/operations\" aria-label=\"Link to Discover operations\">#</a></h2><p>The interface, CLI and MCP use the same validated operations and scheduler.\nAdvanced operations exposes the complete business form. Discover the effective\nschema instead of guessing parameters. Text generation, video capture, editing,\nretargeting, model installation and update operations share the portable contract.</p>\n<p>On Linux, from the application directory:</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>sh</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-bash\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">./CyTools_AnimStudio.sh <span class=\"token parameter variable\">--cli</span> describe</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">./CyTools_AnimStudio.sh <span class=\"token parameter variable\">--cli</span> list-operations</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">./CyTools_AnimStudio.sh <span class=\"token parameter variable\">--cli</span> invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports</span></code></pre></div><p>On Windows use <code>runtime/python/Scripts/python app/tool.py</code> before the same CLI\narguments. <code>mcp</code> starts native stdio communication. The desktop also exposes its\nloopback HTTP/MCP endpoint, normally <code>http://127.0.0.1:8797/mcp</code>; Options displays\nthe effective address if that port is occupied. A separate service must use its\nown <code>--data-dir</code> while the desktop is open. Do not share one SQLite store between processes.</p>\n<h2 id=\"lifecycle\">Task lifetime and files<a class=\"heading-anchor\" href=\"#/en/automation/lifecycle\" aria-label=\"Link to Task lifetime and files\">#</a></h2><p>Local absolute input paths are automatically imported into a private workspace.\nSubmit the operation, poll its job to a terminal state and export wanted outputs\nwith <code>artifacts.export_job</code> before <code>tasks.finish_task</code>. Finishing removes temporary\nimports and generated workspaces only after workers stop. Persistent shared\nweights never belong to the task. Standalone sessions explicitly retain their work.</p>\n<p>The discovery catalogue supports on-demand schemas and retained result filtering.\nCommunication uses the native CyMCPSDK library shipped by CyToolsCore; model\nexecution remains in owned Python workers. See the separate Documentation/DocAI.md\nfor agent-specific instructions and the JSON schemas in app/schemas for public data formats.</p>\n",
+      "text": "Discover operations # The interface, CLI and MCP use the same validated operations and scheduler. Advanced operations exposes the complete business form. Discover the effective schema instead of guessing parameters. Text generation, video capture, editing, retargeting, model installation and update operations share the portable contract. On Linux, from the application directory: sh Copy ./CyTools_AnimStudio.sh --cli describe ./CyTools_AnimStudio.sh --cli list-operations ./CyTools_AnimStudio.sh --cli invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports On Windows use runtime/python/Scripts/python app/tool.py before the same CLI arguments. mcp starts native stdio communication. The desktop also exposes its loopback HTTP/MCP endpoint, normally http://127.0.0.1:8797/mcp ; Options displays the effective address if that port is occupied. A separate service must use its own --data-dir while the desktop is open. Do not share one SQLite store between processes. Task lifetime and files # Local absolute input paths are automatically imported into a private workspace. Submit the operation, poll its job to a terminal state and export wanted outputs with artifacts.export_job before tasks.finish_task . Finishing removes temporary imports and generated workspaces only after workers stop. Persistent shared weights never belong to the task. Standalone sessions explicitly retain their work. The discovery catalogue supports on-demand schemas and retained result filtering. Communication uses the native CyMCPSDK library shipped by CyToolsCore; model execution remains in owned Python workers. See the separate Documentation/DocAI.md for agent-specific instructions and the JSON schemas in app/schemas for public data formats. ./CyTools_AnimStudio.sh --cli describe ./CyTools_AnimStudio.sh --cli list-operations ./CyTools_AnimStudio.sh --cli invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports",
+      "headings": [
+        {
+          "id": "operations",
+          "text": "Discover operations",
+          "level": 2
+        },
+        {
+          "id": "lifecycle",
+          "text": "Task lifetime and files",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "searchSections": [
+        {
+          "anchor": "operations",
+          "start": 22,
+          "end": 1005
+        },
+        {
+          "anchor": "lifecycle",
+          "start": 1032,
+          "end": 1768
+        }
+      ],
+      "languages": [
+        "bash"
+      ],
+      "code": "./CyTools_AnimStudio.sh --cli describe\n./CyTools_AnimStudio.sh --cli list-operations\n./CyTools_AnimStudio.sh --cli invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "editing",
+      "title": "Review, edit and export",
+      "section": "User guide",
+      "description": "Inspect playback, adjust a clip and retarget it to a target skeleton.",
+      "parent": "overview",
+      "order": 5,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"playback\">Review playback<a class=\"heading-anchor\" href=\"#/en/editing/playback\" aria-label=\"Link to Review playback\">#</a></h2><p>Animation player opens completed generation results automatically. Open animation\nalso accepts an existing motion JSON. Use play/pause, seeking, speed and looping.\nDrag to orbit, wheel to zoom and middle-drag to pan. Free camera uses WASD/arrows;\nF frames the skeleton. The 3D mesh page inspects the exported bone mesh and offers\nscene and lighting controls; it is a separate static mesh inspection.</p>\n<h2 id=\"edit\">Edit and retarget<a class=\"heading-anchor\" href=\"#/en/editing/edit\" aria-label=\"Link to Edit and retarget\">#</a></h2><p>Edit animation accepts motion JSON or BVH. Choose start/end, speed, output fps,\nmirror, smoothing and loop blend. Loop blending interpolates the ends; it does not\nsolve foot contacts. End = 0 retains the remainder of the source.</p>\n<p>Retarget animation accepts a source clip, a target skeleton JSON, a joint mapping\nand scale. Map target and source joints explicitly; this is geometric swing\nretargeting, not a universal character solver. The target JSON describes\n<code>names</code>, <code>parents</code> and <code>offsets</code>, as in the skeleton of a motion JSON. The root\nparent is -1; parents precede their children. The mapping is target-name to\nsource-name. BVH input units are interpreted\nas metres: use scale 0.01 for a source authored in centimetres.</p>\n<p>Inspect twist, missing mappings, scale and contacts on the final character.\nArbitrary FBX and skinned GLB/GLTF character import are not supported.</p>\n<h2 id=\"export\">Export the result<a class=\"heading-anchor\" href=\"#/en/editing/export\" aria-label=\"Link to Export the result\">#</a></h2><p>Choose Export result bundle after completion. The bundle contains\nanimation.motion.json, animation.bvh, animation.glb and report.json.\nThe portable JSON records the hierarchy, samples, fps and local XYZW quaternions.\nBVH uses intrinsic ZXY rotation channels. The GLB includes animation and a weighted\nbone preview, not a finished game character. Review axes and units in the destination tool.</p>\n<p>Standalone sessions keep their jobs. AI tasks are temporary: export wanted artifacts\nbefore finishing a task. See <a href=\"#/en/automation/lifecycle\">automation</a>.</p>\n",
+      "text": "Review playback # Animation player opens completed generation results automatically. Open animation also accepts an existing motion JSON. Use play/pause, seeking, speed and looping. Drag to orbit, wheel to zoom and middle-drag to pan. Free camera uses WASD/arrows; F frames the skeleton. The 3D mesh page inspects the exported bone mesh and offers scene and lighting controls; it is a separate static mesh inspection. Edit and retarget # Edit animation accepts motion JSON or BVH. Choose start/end, speed, output fps, mirror, smoothing and loop blend. Loop blending interpolates the ends; it does not solve foot contacts. End = 0 retains the remainder of the source. Retarget animation accepts a source clip, a target skeleton JSON, a joint mapping and scale. Map target and source joints explicitly; this is geometric swing retargeting, not a universal character solver. The target JSON describes names , parents and offsets , as in the skeleton of a motion JSON. The root parent is -1; parents precede their children. The mapping is target-name to source-name. BVH input units are interpreted as metres: use scale 0.01 for a source authored in centimetres. Inspect twist, missing mappings, scale and contacts on the final character. Arbitrary FBX and skinned GLB/GLTF character import are not supported. Export the result # Choose Export result bundle after completion. The bundle contains animation.motion.json, animation.bvh, animation.glb and report.json. The portable JSON records the hierarchy, samples, fps and local XYZW quaternions. BVH uses intrinsic ZXY rotation channels. The GLB includes animation and a weighted bone preview, not a finished game character. Review axes and units in the destination tool. Standalone sessions keep their jobs. AI tasks are temporary: export wanted artifacts before finishing a task. See automation .",
+      "headings": [
+        {
+          "id": "playback",
+          "text": "Review playback",
+          "level": 2
+        },
+        {
+          "id": "edit",
+          "text": "Edit and retarget",
+          "level": 2
+        },
+        {
+          "id": "export",
+          "text": "Export the result",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "playback",
+          "start": 18,
+          "end": 417
+        },
+        {
+          "anchor": "edit",
+          "start": 438,
+          "end": 1305
+        },
+        {
+          "anchor": "export",
+          "start": 1326,
+          "end": 1845
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/en/automation/lifecycle"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "installation",
+      "title": "Install and launch",
+      "section": "User guide",
+      "description": "Prepare the private Python runtime on Windows or Linux x64.",
+      "parent": "overview",
+      "order": 1,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"first-launch\">First launch<a class=\"heading-anchor\" href=\"#/en/installation/first-launch\" aria-label=\"Link to First launch\">#</a></h2><p>Use a writable application folder. Do not mix Windows and Linux Python environments.\nThe repository includes platform-specific CyToolsCore 0.15.1 wheels; Python\ndependencies and optional models are installed separately. No system driver is installed.</p>\n<p>On Linux x64, install Python 3.11 or 3.12 with venv support and desktop libraries.\nUbuntu 24.04 is the target; a desktop session and OpenGL 3.3+ are required.\nThen run from the application folder:</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>sh</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-bash\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">./CyTools_AnimStudio.sh</span></code></pre></div><p>The launcher creates runtime/linux/python and installs application dependencies.\nZenity supplies progress when available. Run <code>./CyTools_AnimStudio.sh --check-installation</code>\nfor missing prerequisites, or <code>--repair</code> to repair the private environment.</p>\n<p>On Ubuntu 24.04, an administrator can install prerequisites with:</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>sh</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-bash\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token function\">sudo</span> <span class=\"token function\">apt</span> <span class=\"token function\">install</span> python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 <span class=\"token punctuation\">\\</span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">  libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 <span class=\"token function\">zenity</span></span></code></pre></div><p>On Windows x64, install Python 3.11 or 3.12 and prepare the private runtime from a\nPowerShell terminal in the application folder:</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\">py -3.12 -m venv runtime/python</span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\">runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl</span><span class=\"code-line\" id=\"code-3-L3\" data-line=\"3\">runtime/python/Scripts/python -m pip install -r app/requirements.txt</span><span class=\"code-line\" id=\"code-3-L4\" data-line=\"4\">./CyTools_AnimStudio.exe</span></code></pre></div><p>The executable launches the private interpreter. It does not bootstrap a missing\nWindows environment. On Linux, prefer a native filesystem rather than a WSL\nWindows-mounted volume for installation and model loading.</p>\n<h2 id=\"next\">Choose your next step<a class=\"heading-anchor\" href=\"#/en/installation/next\" aria-label=\"Link to Choose your next step\">#</a></h2><p>The procedural presets work immediately after dependency installation. For neural\ngeneration or capture, continue with <a href=\"#/en/models/components\">models and licenses</a>.\nOpen Options to select French, a theme and text size.</p>\n<p>Keep app, data, runtime, LICENCES and Documentation with the launcher. Store wanted\nexports outside temporary task workspaces. macOS and Linux architectures other\nthan x86_64 are not offered by this version.</p>\n",
+      "text": "First launch # Use a writable application folder. Do not mix Windows and Linux Python environments. The repository includes platform-specific CyToolsCore 0.15.1 wheels; Python dependencies and optional models are installed separately. No system driver is installed. On Linux x64, install Python 3.11 or 3.12 with venv support and desktop libraries. Ubuntu 24.04 is the target; a desktop session and OpenGL 3.3+ are required. Then run from the application folder: sh Copy ./CyTools_AnimStudio.sh The launcher creates runtime/linux/python and installs application dependencies. Zenity supplies progress when available. Run ./CyTools_AnimStudio.sh --check-installation for missing prerequisites, or --repair to repair the private environment. On Ubuntu 24.04, an administrator can install prerequisites with: sh Copy sudo apt install python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \\ libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 zenity On Windows x64, install Python 3.11 or 3.12 and prepare the private runtime from a PowerShell terminal in the application folder: powershell Copy py -3.12 -m venv runtime/python runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl runtime/python/Scripts/python -m pip install -r app/requirements.txt ./CyTools_AnimStudio.exe The executable launches the private interpreter. It does not bootstrap a missing Windows environment. On Linux, prefer a native filesystem rather than a WSL Windows-mounted volume for installation and model loading. Choose your next step # The procedural presets work immediately after dependency installation. For neural generation or capture, continue with models and licenses . Open Options to select French, a theme and text size. Keep app, data, runtime, LICENCES and Documentation with the launcher. Store wanted exports outside temporary task workspaces. macOS and Linux architectures other than x86_64 are not offered by this version. ./CyTools_AnimStudio.sh sudo apt install python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \\ libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 zenity py -3.12 -m venv runtime/python runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl runtime/python/Scripts/python -m pip install -r app/requirements.txt ./CyTools_AnimStudio.exe",
+      "headings": [
+        {
+          "id": "first-launch",
+          "text": "First launch",
+          "level": 2
+        },
+        {
+          "id": "next",
+          "text": "Choose your next step",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "code-2-L2",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4"
+      ],
+      "searchSections": [
+        {
+          "anchor": "first-launch",
+          "start": 15,
+          "end": 1565
+        },
+        {
+          "anchor": "next",
+          "start": 1590,
+          "end": 1992
+        }
+      ],
+      "languages": [
+        "bash",
+        "powershell"
+      ],
+      "code": "./CyTools_AnimStudio.sh\nsudo apt install python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \\\n  libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 zenity\npy -3.12 -m venv runtime/python\nruntime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl\nruntime/python/Scripts/python -m pip install -r app/requirements.txt\n./CyTools_AnimStudio.exe",
+      "assets": [],
+      "links": [
+        "#/en/models/components"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "models",
+      "title": "Models and licenses",
+      "section": "User guide",
+      "description": "Install the pose model, Kimodo and its complete authorized text encoder.",
+      "parent": "installation",
+      "order": 2,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"components\">Components<a class=\"heading-anchor\" href=\"#/en/models/components\" aria-label=\"Link to Components\">#</a></h2><p>Open Installation. Select a model, read its official terms and acknowledge the\nlicense before installation. Install / resume / repair checks the pinned package.\nYou may instead verify and reference a complete local model directory in place.</p>\n<table>\n<thead>\n<tr>\n<th>Component</th>\n<th>Purpose</th>\n<th>Terms</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>MediaPipe Pose Landmarker Lite</td>\n<td>Single-person video capture</td>\n<td>Apache-2.0</td>\n</tr>\n<tr>\n<td>Kimodo code</td>\n<td>Optional motion engine</td>\n<td>Apache-2.0</td>\n</tr>\n<tr>\n<td>Kimodo SOMA RP v1.2</td>\n<td>Neural motion weights</td>\n<td>NVIDIA Open Model License</td>\n</tr>\n<tr>\n<td>Meta-Llama-3-8B-Instruct</td>\n<td>Text encoder base</td>\n<td>Meta Llama 3 Community License and acceptable use policy</td>\n</tr>\n<tr>\n<td>LLM2Vec MNTP adapter</td>\n<td>Bidirectional encoder adaptation</td>\n<td>MIT declaration; the base keeps its Meta terms</td>\n</tr>\n<tr>\n<td>LLM2Vec supervised adapter</td>\n<td>Motion text embeddings</td>\n<td>MIT declaration; the base keeps its Meta terms</td>\n</tr>\n</tbody></table>\n<p>Built with Meta Llama 3. Read the complete texts in LICENCES and the official\n<a href=\"https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct\" target=\"_blank\" rel=\"noopener noreferrer\">Meta model page</a>,\n<a href=\"https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2\" target=\"_blank\" rel=\"noopener noreferrer\">Kimodo weights</a> and\n<a href=\"https://huggingface.co/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp\" target=\"_blank\" rel=\"noopener noreferrer\">LLM2Vec</a>.\nApplication MIT licensing does not replace these model conditions.</p>\n<h2 id=\"kimodo\">Activate Kimodo<a class=\"heading-anchor\" href=\"#/en/models/kimodo\" aria-label=\"Link to Activate Kimodo\">#</a></h2><ol>\n<li>Install the optional Kimodo CPU or CUDA engine in Installation. CUDA requires\nan existing compatible NVIDIA driver; its PyTorch libraries remain private.</li>\n<li>Install or reference the complete Kimodo SOMA RP v1.2 package.</li>\n<li>Request Meta access using Request Llama access. After approval, sign in through\nthe official Hugging Face tooling for this OS account.</li>\n<li>Read the LLM2Vec terms, acknowledge the encoder licenses, and choose\nInstall / repair authorized text encoder. All three components are required.</li>\n<li>Return to Text to animation, select Kimodo and choose compute devices.</li>\n</ol>\n<p>Credentials come from the existing Hugging Face credential store or environment.\nNever place them in a prompt, recipe, job parameter or command-line argument.\nGeneration loads the installed encoder offline; no separate Gradio service is needed.</p>\n<h2 id=\"storage\">Storage and memory<a class=\"heading-anchor\" href=\"#/en/models/storage\" aria-label=\"Link to Storage and memory\">#</a></h2><p>The Llama base and adapters require roughly 16.4 GB; Kimodo adds about 1.1 GiB.\nThe optional engine environment needs additional disk space. Leave room for\ndownloads, installation and results. Model Hub can resolve verified persistent\nmodels without copying them into tasks. Its service is optional and external.\nAn unavailable Hub is different from a missing model. No duplicate is deleted automatically.</p>\n<p>For all-CUDA operation, the scheduler reserves 20 GiB VRAM and 24 GiB RAM. With\nText encoder device = CPU and generator = CUDA, it reserves 4 GiB VRAM and up to\n48 GiB RAM. The full bfloat16 encoder stays in RAM; no additional quantization is\napplied. CPU encoding can be slower. All-CPU neural generation is not validated.</p>\n",
+      "text": "Components # Open Installation. Select a model, read its official terms and acknowledge the license before installation. Install / resume / repair checks the pinned package. You may instead verify and reference a complete local model directory in place. Component Purpose Terms MediaPipe Pose Landmarker Lite Single-person video capture Apache-2.0 Kimodo code Optional motion engine Apache-2.0 Kimodo SOMA RP v1.2 Neural motion weights NVIDIA Open Model License Meta-Llama-3-8B-Instruct Text encoder base Meta Llama 3 Community License and acceptable use policy LLM2Vec MNTP adapter Bidirectional encoder adaptation MIT declaration; the base keeps its Meta terms LLM2Vec supervised adapter Motion text embeddings MIT declaration; the base keeps its Meta terms Built with Meta Llama 3. Read the complete texts in LICENCES and the official Meta model page , Kimodo weights and LLM2Vec . Application MIT licensing does not replace these model conditions. Activate Kimodo # Install the optional Kimodo CPU or CUDA engine in Installation. CUDA requires an existing compatible NVIDIA driver; its PyTorch libraries remain private. Install or reference the complete Kimodo SOMA RP v1.2 package. Request Meta access using Request Llama access. After approval, sign in through the official Hugging Face tooling for this OS account. Read the LLM2Vec terms, acknowledge the encoder licenses, and choose Install / repair authorized text encoder. All three components are required. Return to Text to animation, select Kimodo and choose compute devices. Credentials come from the existing Hugging Face credential store or environment. Never place them in a prompt, recipe, job parameter or command-line argument. Generation loads the installed encoder offline; no separate Gradio service is needed. Storage and memory # The Llama base and adapters require roughly 16.4 GB; Kimodo adds about 1.1 GiB. The optional engine environment needs additional disk space. Leave room for downloads, installation and results. Model Hub can resolve verified persistent models without copying them into tasks. Its service is optional and external. An unavailable Hub is different from a missing model. No duplicate is deleted automatically. For all-CUDA operation, the scheduler reserves 20 GiB VRAM and 24 GiB RAM. With Text encoder device = CPU and generator = CUDA, it reserves 4 GiB VRAM and up to 48 GiB RAM. The full bfloat16 encoder stays in RAM; no additional quantization is applied. CPU encoding can be slower. All-CPU neural generation is not validated.",
+      "headings": [
+        {
+          "id": "components",
+          "text": "Components",
+          "level": 2
+        },
+        {
+          "id": "kimodo",
+          "text": "Activate Kimodo",
+          "level": 2
+        },
+        {
+          "id": "storage",
+          "text": "Storage and memory",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "components",
+          "start": 13,
+          "end": 951
+        },
+        {
+          "anchor": "kimodo",
+          "start": 970,
+          "end": 1783
+        },
+        {
+          "anchor": "storage",
+          "start": 1805,
+          "end": 2534
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2",
+        "https://huggingface.co/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "overview",
+      "title": "AnimStudio",
+      "section": "User guide",
+      "description": "Create, review and export skeletal animation for a game workflow.",
+      "order": 0,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"workspace\">Your animation workspace<a class=\"heading-anchor\" href=\"#/en/overview/workspace\" aria-label=\"Link to Your animation workspace\">#</a></h2><p>CyTools_AnimStudio creates skeletal clips from an English motion description or a\nsingle-person video. Review the skeleton, edit timing and export BVH, animated GLB\nor the portable motion JSON. The interface uses CyUI and Dear ImGui.</p>\n<p>Start with <a href=\"#/en/installation/first-launch\">installation</a>, then choose\n<a href=\"#/en/text/generate\">text to animation</a> or <a href=\"#/en/video/capture\">video to animation</a>.\nThe six procedural presets are available without model weights; Kimodo provides\nneural text generation after its engine and authorized models are installed.</p>\n<figure data-cydoc-module=\"image\" data-cydoc-id=\"player\" data-config=\"{&quot;id&quot;:&quot;player&quot;,&quot;src&quot;:&quot;assets/player-en.png&quot;,&quot;alt&quot;:&quot;AnimStudio displaying a skeletal walk in its animation player.&quot;,&quot;controls&quot;:&quot;minimal&quot;}\"><img src=\"assets/player-en.png\" alt=\"AnimStudio displaying a skeletal walk in its animation player.\" loading=\"lazy\" decoding=\"async\"></figure><h2 id=\"workflow\">A practical workflow<a class=\"heading-anchor\" href=\"#/en/overview/workflow\" aria-label=\"Link to A practical workflow\">#</a></h2><ol>\n<li>Choose a generator and a short input.</li>\n<li>Set duration, seed and compute devices, then generate.</li>\n<li>Inspect the clip in Animation player, especially feet and turns.</li>\n<li>Trim, change speed or mirror in Edit animation. Retarget with an explicit mapping.</li>\n<li>Export the result and inspect it on the final character in your game engine.</li>\n</ol>\n<p>Outputs describe metres, Y up, and local XYZW quaternions. The GLB contains a bone\npreview with animation; it is not an imported character mesh. FBX and arbitrary\nskinned character import are not provided. Contacts and bone twist need review.</p>\n<h2 id=\"help\">Find help<a class=\"heading-anchor\" href=\"#/en/overview/help\" aria-label=\"Link to Find help\">#</a></h2><p>Press F1 or choose Help (F1) for the current page. Options changes language, theme\nand text size. This manual opens locally; keep its whole Documentation folder.\nUse the reader search or Ctrl+K to find a task. Image enlargement stays inside the\nreader; Escape closes it. See <a href=\"#/en/troubleshooting/startup\">troubleshooting</a>.</p>\n",
+      "text": "Your animation workspace # CyTools_AnimStudio creates skeletal clips from an English motion description or a single-person video. Review the skeleton, edit timing and export BVH, animated GLB or the portable motion JSON. The interface uses CyUI and Dear ImGui. Start with installation , then choose text to animation or video to animation . The six procedural presets are available without model weights; Kimodo provides neural text generation after its engine and authorized models are installed. A practical workflow # Choose a generator and a short input. Set duration, seed and compute devices, then generate. Inspect the clip in Animation player, especially feet and turns. Trim, change speed or mirror in Edit animation. Retarget with an explicit mapping. Export the result and inspect it on the final character in your game engine. Outputs describe metres, Y up, and local XYZW quaternions. The GLB contains a bone preview with animation; it is not an imported character mesh. FBX and arbitrary skinned character import are not provided. Contacts and bone twist need review. Find help # Press F1 or choose Help (F1) for the current page. Options changes language, theme and text size. This manual opens locally; keep its whole Documentation folder. Use the reader search or Ctrl+K to find a task. Image enlargement stays inside the reader; Escape closes it. See troubleshooting .",
+      "headings": [
+        {
+          "id": "workspace",
+          "text": "Your animation workspace",
+          "level": 2
+        },
+        {
+          "id": "workflow",
+          "text": "A practical workflow",
+          "level": 2
+        },
+        {
+          "id": "help",
+          "text": "Find help",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workspace",
+          "start": 27,
+          "end": 497
+        },
+        {
+          "anchor": "workflow",
+          "start": 521,
+          "end": 1081
+        },
+        {
+          "anchor": "help",
+          "start": 1094,
+          "end": 1386
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [
+        "assets/player-en.png"
+      ],
+      "links": [
+        "#/en/installation/first-launch",
+        "#/en/text/generate",
+        "#/en/video/capture",
+        "#/en/troubleshooting/startup"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "settings",
+      "title": "Options and updates",
+      "section": "User guide",
+      "description": "Save recipes, select a language and manage application updates.",
+      "parent": "overview",
+      "order": 6,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"recipes\">Appearance and recipes<a class=\"heading-anchor\" href=\"#/en/settings/recipes\" aria-label=\"Link to Appearance and recipes\">#</a></h2><p>Options provides persistent English/French selection, theme and text size, plus\nper-component licenses. Save the current generation configuration as versioned\nJSON and load it later to restore the operation and form. Loading never starts\nprocessing. Optional autosave records settings when a generation is submitted.\nRecipes exclude credentials and weights; referenced model paths must exist on\nthe receiving machine. Device selections are part of the recipe.</p>\n<p>Private Python stays with this application. Cache location and shared persistent\nmodel installation are different settings. Changing storage does not move models,\nreplace PyTorch CUDA libraries or modify the system driver.</p>\n<h2 id=\"updates\">Application updates<a class=\"heading-anchor\" href=\"#/en/settings/updates\" aria-label=\"Link to Application updates\">#</a></h2><p>In Updates, configure <code>MrMybal/CyTools_AnimStudio</code> as the application repository.\nAutomatic checking is optional. Check for updates reads published application\nrelease metadata. A source commit alone is not an installable update. If no\ncompatible release assets exist, no update can be staged.</p>\n<p>Download and stage update verifies platform, identity, ABI, dependencies, size and\nSHA-256 before staging an app-only ZIP. Activation occurs at the next launch.\nData and the previous application are preserved. Restore previous version stages\nthe prior application for restart. Windows assets cannot update Linux.</p>\n<p>Updates to dependencies require a compatible private runtime rather than replacing\nan active environment. Keep wanted exports separately before changing versions.</p>\n",
+      "text": "Appearance and recipes # Options provides persistent English/French selection, theme and text size, plus per-component licenses. Save the current generation configuration as versioned JSON and load it later to restore the operation and form. Loading never starts processing. Optional autosave records settings when a generation is submitted. Recipes exclude credentials and weights; referenced model paths must exist on the receiving machine. Device selections are part of the recipe. Private Python stays with this application. Cache location and shared persistent model installation are different settings. Changing storage does not move models, replace PyTorch CUDA libraries or modify the system driver. Application updates # In Updates, configure MrMybal/CyTools_AnimStudio as the application repository. Automatic checking is optional. Check for updates reads published application release metadata. A source commit alone is not an installable update. If no compatible release assets exist, no update can be staged. Download and stage update verifies platform, identity, ABI, dependencies, size and SHA-256 before staging an app-only ZIP. Activation occurs at the next launch. Data and the previous application are preserved. Restore previous version stages the prior application for restart. Windows assets cannot update Linux. Updates to dependencies require a compatible private runtime rather than replacing an active environment. Keep wanted exports separately before changing versions.",
+      "headings": [
+        {
+          "id": "recipes",
+          "text": "Appearance and recipes",
+          "level": 2
+        },
+        {
+          "id": "updates",
+          "text": "Application updates",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "recipes",
+          "start": 25,
+          "end": 707
+        },
+        {
+          "anchor": "updates",
+          "start": 730,
+          "end": 1497
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "text",
+      "title": "Text to animation",
+      "section": "User guide",
+      "description": "Generate from a procedural preset or a Kimodo motion description.",
+      "parent": "overview",
+      "order": 3,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"generate\">Generate a clip<a class=\"heading-anchor\" href=\"#/en/text/generate\" aria-label=\"Link to Generate a clip\">#</a></h2><p>Open Text to animation. Choose Procedural for the six fixed actions: walk, run,\nidle, jump, wave and crouch. These are deterministic presets, not general text\nunderstanding. Choose Kimodo for neural generation after <a href=\"#/en/models/kimodo\">setup</a>.</p>\n<p>For Kimodo, write a concrete English description such as\n<code>A person walks forward.</code> Start with 3 seconds, 30 fps, seed 42, 50 denoising steps\nand guidance 2. Choose CUDA for the generator when available. Auto follows the\ngenerator for text encoding; choose CPU for the encoder when free VRAM is limited.\nIn-place animation removes root travel; switch it off when translation is wanted.</p>\n<p>Choose Generate animation. Progress and cancellation appear with the job. A\nsuccessful result opens in Animation player. The reported device and encoder\nplacement describe the actual worker. Cancellation keeps reservations until the\nworker stops. A rejected resource estimate does not start generation.</p>\n<h2 id=\"quality\">Improve a result<a class=\"heading-anchor\" href=\"#/en/text/quality\" aria-label=\"Link to Improve a result\">#</a></h2><p>Review foot sliding, contacts, turns and limb twist on the final character. Try a\nmore focused description or another seed, then compare clips. More denoising steps\ndo not guarantee a better result. Native contact correction is disabled. Neither\nthe neural generator nor the retargeter guarantees a production-ready clip.</p>\n<p>Save current configuration to preserve the operation and its parameters. Loading\nit restores the form without launching a job. See <a href=\"#/en/settings/recipes\">options</a>\nand <a href=\"#/en/editing/edit\">editing</a> for the next steps.</p>\n",
+      "text": "Generate a clip # Open Text to animation. Choose Procedural for the six fixed actions: walk, run, idle, jump, wave and crouch. These are deterministic presets, not general text understanding. Choose Kimodo for neural generation after setup . For Kimodo, write a concrete English description such as A person walks forward. Start with 3 seconds, 30 fps, seed 42, 50 denoising steps and guidance 2. Choose CUDA for the generator when available. Auto follows the generator for text encoding; choose CPU for the encoder when free VRAM is limited. In-place animation removes root travel; switch it off when translation is wanted. Choose Generate animation. Progress and cancellation appear with the job. A successful result opens in Animation player. The reported device and encoder placement describe the actual worker. Cancellation keeps reservations until the worker stops. A rejected resource estimate does not start generation. Improve a result # Review foot sliding, contacts, turns and limb twist on the final character. Try a more focused description or another seed, then compare clips. More denoising steps do not guarantee a better result. Native contact correction is disabled. Neither the neural generator nor the retargeter guarantees a production-ready clip. Save current configuration to preserve the operation and its parameters. Loading it restores the form without launching a job. See options and editing for the next steps.",
+      "headings": [
+        {
+          "id": "generate",
+          "text": "Generate a clip",
+          "level": 2
+        },
+        {
+          "id": "quality",
+          "text": "Improve a result",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "generate",
+          "start": 18,
+          "end": 927
+        },
+        {
+          "anchor": "quality",
+          "start": 947,
+          "end": 1439
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/en/models/kimodo",
+        "#/en/settings/recipes",
+        "#/en/editing/edit"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "section": "User guide",
+      "description": "Resolve startup, model access, resources and motion problems.",
+      "parent": "overview",
+      "order": 8,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"startup\">The application does not open<a class=\"heading-anchor\" href=\"#/en/troubleshooting/startup\" aria-label=\"Link to The application does not open\">#</a></h2><p>Check that the launcher is beside app and runtime. On Windows prepare the private\nPython environment as described in <a href=\"#/en/installation/first-launch\">installation</a>.\nOn Linux run <code>--check-installation</code> and repair missing prerequisites. A graphical\nsession and OpenGL are required. Read data/logs/startup.log or linux-setup.log for\nthe exact startup error. Application log provides selectable text and copy controls\nonce the interface opens. Review logs before sharing them.</p>\n<h2 id=\"models\">Kimodo cannot generate<a class=\"heading-anchor\" href=\"#/en/troubleshooting/models\" aria-label=\"Link to Kimodo cannot generate\">#</a></h2><p>Verify the motion package and all three encoder components in Installation.\nRequest access to the exact Meta-Llama-3-8B-Instruct repository and sign in using\nthe same OS account that launches AnimStudio. A different Llama approval does not\nprove access to this model. Re-run the authorized encoder installer after access\nis granted. Do not send tokens in chat or embed them in configurations.</p>\n<p>A disconnected optional Model Hub does not mean that local models are missing.\nUse verified local references when appropriate, then synchronize again when the\nservice is available. The private Kimodo engine and selected CPU/CUDA device must\nalso be installed; model files alone do not install Python dependencies.</p>\n<h2 id=\"resources\">There is not enough memory<a class=\"heading-anchor\" href=\"#/en/troubleshooting/resources\" aria-label=\"Link to There is not enough memory\">#</a></h2><p>Check free memory, including other applications. Use CPU text encoding with CUDA\nmotion generation when GPU memory is insufficient and host RAM is available.\nThe scheduler rejects a job before launch if its reservation cannot fit.\nSee <a href=\"#/en/models/storage\">memory profiles</a>. A smaller output duration does not\nremove the memory needed for the Llama base. All-CPU semantic generation remains unvalidated.</p>\n<h2 id=\"motion\">The animation needs correction<a class=\"heading-anchor\" href=\"#/en/troubleshooting/motion\" aria-label=\"Link to The animation needs correction\">#</a></h2><p>For text, refine the English description and vary the seed. For video, inspect\ndetected-frame counts and try a clearer view. Check units, hierarchy and joint\nmapping when retargeting. The generator does not guarantee contacts or a universal\ncharacter rig. Review and finish the motion in your destination animation tool.</p>\n",
+      "text": "The application does not open # Check that the launcher is beside app and runtime. On Windows prepare the private Python environment as described in installation . On Linux run --check-installation and repair missing prerequisites. A graphical session and OpenGL are required. Read data/logs/startup.log or linux-setup.log for the exact startup error. Application log provides selectable text and copy controls once the interface opens. Review logs before sharing them. Kimodo cannot generate # Verify the motion package and all three encoder components in Installation. Request access to the exact Meta-Llama-3-8B-Instruct repository and sign in using the same OS account that launches AnimStudio. A different Llama approval does not prove access to this model. Re-run the authorized encoder installer after access is granted. Do not send tokens in chat or embed them in configurations. A disconnected optional Model Hub does not mean that local models are missing. Use verified local references when appropriate, then synchronize again when the service is available. The private Kimodo engine and selected CPU/CUDA device must also be installed; model files alone do not install Python dependencies. There is not enough memory # Check free memory, including other applications. Use CPU text encoding with CUDA motion generation when GPU memory is insufficient and host RAM is available. The scheduler rejects a job before launch if its reservation cannot fit. See memory profiles . A smaller output duration does not remove the memory needed for the Llama base. All-CPU semantic generation remains unvalidated. The animation needs correction # For text, refine the English description and vary the seed. For video, inspect detected-frame counts and try a clearer view. Check units, hierarchy and joint mapping when retargeting. The generator does not guarantee contacts or a universal character rig. Review and finish the motion in your destination animation tool.",
+      "headings": [
+        {
+          "id": "startup",
+          "text": "The application does not open",
+          "level": 2
+        },
+        {
+          "id": "models",
+          "text": "Kimodo cannot generate",
+          "level": 2
+        },
+        {
+          "id": "resources",
+          "text": "There is not enough memory",
+          "level": 2
+        },
+        {
+          "id": "motion",
+          "text": "The animation needs correction",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "startup",
+          "start": 32,
+          "end": 469
+        },
+        {
+          "anchor": "models",
+          "start": 495,
+          "end": 1201
+        },
+        {
+          "anchor": "resources",
+          "start": 1231,
+          "end": 1612
+        },
+        {
+          "anchor": "motion",
+          "start": 1646,
+          "end": 1966
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/en/installation/first-launch",
+        "#/en/models/storage"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "video",
+      "title": "Video to animation",
+      "section": "User guide",
+      "description": "Capture a single person's pose with MediaPipe Pose Lite.",
+      "parent": "overview",
+      "order": 4,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"capture\">Capture a performance<a class=\"heading-anchor\" href=\"#/en/video/capture\" aria-label=\"Link to Capture a performance\">#</a></h2><p>Install Pose Lite in Installation, then open Video to animation. Browse to a local\nvideo. Absolute paths are accepted and imported privately for the job. You do not\nneed to stage a second copy manually.</p>\n<p>Set the start/end range, output fps, smoothing and minimum confidence. End = 0\nuses the full available range. Review the source and processed pixel dimensions\nshown by the probe. The exported report retains decoded/detected frame counts and\nthe actual processed resolution. Choose Generate animation and inspect the result\nin the player.</p>\n<h2 id=\"footage\">Choose suitable footage<a class=\"heading-anchor\" href=\"#/en/video/footage\" aria-label=\"Link to Choose suitable footage\">#</a></h2><p>Use one visible person, a fixed camera, good light and a clear view of the whole\nbody. Occlusions and fast motion can reduce accuracy. Missing poses are interpolated;\nthis can smooth over a real action. Root motion is hip-centred, so the camera&#39;s\nabsolute travel is not reconstructed. Hands, fingers and face are not tracked.\nBone twist is estimated. This path is not a full multi-camera motion-capture system.</p>\n<p>If the result is unstable, shorten the segment, check detection counts, adjust\nsmoothing/confidence and try clearer footage. Raising output fps does not create\nadditional observed poses. Review <a href=\"#/en/editing/export\">editing and export</a>.</p>\n",
+      "text": "Capture a performance # Install Pose Lite in Installation, then open Video to animation. Browse to a local video. Absolute paths are accepted and imported privately for the job. You do not need to stage a second copy manually. Set the start/end range, output fps, smoothing and minimum confidence. End = 0 uses the full available range. Review the source and processed pixel dimensions shown by the probe. The exported report retains decoded/detected frame counts and the actual processed resolution. Choose Generate animation and inspect the result in the player. Choose suitable footage # Use one visible person, a fixed camera, good light and a clear view of the whole body. Occlusions and fast motion can reduce accuracy. Missing poses are interpolated; this can smooth over a real action. Root motion is hip-centred, so the camera's absolute travel is not reconstructed. Hands, fingers and face are not tracked. Bone twist is estimated. This path is not a full multi-camera motion-capture system. If the result is unstable, shorten the segment, check detection counts, adjust smoothing/confidence and try clearer footage. Raising output fps does not create additional observed poses. Review editing and export .",
+      "headings": [
+        {
+          "id": "capture",
+          "text": "Capture a performance",
+          "level": 2
+        },
+        {
+          "id": "footage",
+          "text": "Choose suitable footage",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "capture",
+          "start": 24,
+          "end": 564
+        },
+        {
+          "anchor": "footage",
+          "start": 591,
+          "end": 1216
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/en/editing/export"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "automation",
+      "title": "Automatisation CLI et MCP",
+      "section": "Guide utilisateur",
+      "description": "Utiliser les mêmes opérations par les transports natifs du Core.",
+      "parent": "overview",
+      "order": 7,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"operations\">Découvrir les opérations<a class=\"heading-anchor\" href=\"#/fr/automation/operations\" aria-label=\"Lien vers Découvrir les opérations\">#</a></h2><p>L’interface, la CLI et MCP utilisent les mêmes opérations validées et le même\nplanificateur. Opérations avancées expose le formulaire métier complet.\nDécouvrez le schéma effectif au lieu de deviner les paramètres. Génération texte,\ncapture vidéo, édition, adaptation au squelette, installation des modèles et\nmises à jour partagent le contrat portable.</p>\n<p>Sous Linux, depuis le dossier de l’application :</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>sh</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-bash\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">./CyTools_AnimStudio.sh <span class=\"token parameter variable\">--cli</span> describe</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">./CyTools_AnimStudio.sh <span class=\"token parameter variable\">--cli</span> list-operations</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">./CyTools_AnimStudio.sh <span class=\"token parameter variable\">--cli</span> invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports</span></code></pre></div><p>Sous Windows, utilisez <code>runtime/python/Scripts/python app/tool.py</code> avant les mêmes\narguments CLI. <code>mcp</code> démarre la communication native stdio. Le bureau expose aussi\nson endpoint HTTP/MCP local, normalement <code>http://127.0.0.1:8797/mcp</code> ; Options affiche\nl’adresse effective si le port est occupé. Un service séparé doit avoir son propre\n<code>--data-dir</code> lorsque le bureau est ouvert. Ne partagez pas un stockage SQLite entre processus.</p>\n<h2 id=\"lifecycle\">Durée de vie des tâches et fichiers<a class=\"heading-anchor\" href=\"#/fr/automation/lifecycle\" aria-label=\"Lien vers Durée de vie des tâches et fichiers\">#</a></h2><p>Les chemins absolus locaux sont importés automatiquement dans un espace privé.\nSoumettez l’opération, attendez un état terminal et exportez les résultats souhaités\navec <code>artifacts.export_job</code> avant <code>tasks.finish_task</code>. La clôture supprime les\nimports temporaires et les espaces générés seulement après arrêt des workers.\nLes poids partagés persistants n’appartiennent jamais à la tâche. Les sessions\nautonomes conservent explicitement leur travail.</p>\n<p>Le catalogue fournit des schémas à la demande et le filtrage des résultats\nconservés. La communication utilise CyMCPSDK natif livré par CyToolsCore ; les\nmodèles s’exécutent dans des workers Python possédés. Consultez le fichier séparé\nDocumentation/DocAI.md pour les instructions des agents et les schémas JSON dans\napp/schemas pour les formats publics.</p>\n",
+      "text": "Découvrir les opérations # L’interface, la CLI et MCP utilisent les mêmes opérations validées et le même planificateur. Opérations avancées expose le formulaire métier complet. Découvrez le schéma effectif au lieu de deviner les paramètres. Génération texte, capture vidéo, édition, adaptation au squelette, installation des modèles et mises à jour partagent le contrat portable. Sous Linux, depuis le dossier de l’application : sh Copier ./CyTools_AnimStudio.sh --cli describe ./CyTools_AnimStudio.sh --cli list-operations ./CyTools_AnimStudio.sh --cli invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports Sous Windows, utilisez runtime/python/Scripts/python app/tool.py avant les mêmes arguments CLI. mcp démarre la communication native stdio. Le bureau expose aussi son endpoint HTTP/MCP local, normalement http://127.0.0.1:8797/mcp ; Options affiche l’adresse effective si le port est occupé. Un service séparé doit avoir son propre --data-dir lorsque le bureau est ouvert. Ne partagez pas un stockage SQLite entre processus. Durée de vie des tâches et fichiers # Les chemins absolus locaux sont importés automatiquement dans un espace privé. Soumettez l’opération, attendez un état terminal et exportez les résultats souhaités avec artifacts.export_job avant tasks.finish_task . La clôture supprime les imports temporaires et les espaces générés seulement après arrêt des workers. Les poids partagés persistants n’appartiennent jamais à la tâche. Les sessions autonomes conservent explicitement leur travail. Le catalogue fournit des schémas à la demande et le filtrage des résultats conservés. La communication utilise CyMCPSDK natif livré par CyToolsCore ; les modèles s’exécutent dans des workers Python possédés. Consultez le fichier séparé Documentation/DocAI.md pour les instructions des agents et les schémas JSON dans app/schemas pour les formats publics. ./CyTools_AnimStudio.sh --cli describe ./CyTools_AnimStudio.sh --cli list-operations ./CyTools_AnimStudio.sh --cli invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports",
+      "headings": [
+        {
+          "id": "operations",
+          "text": "Découvrir les opérations",
+          "level": 2
+        },
+        {
+          "id": "lifecycle",
+          "text": "Durée de vie des tâches et fichiers",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "searchSections": [
+        {
+          "anchor": "operations",
+          "start": 27,
+          "end": 1068
+        },
+        {
+          "anchor": "lifecycle",
+          "start": 1107,
+          "end": 1907
+        }
+      ],
+      "languages": [
+        "bash"
+      ],
+      "code": "./CyTools_AnimStudio.sh --cli describe\n./CyTools_AnimStudio.sh --cli list-operations\n./CyTools_AnimStudio.sh --cli invoke text_to_animation --params-file app/params.json --export-dir /tmp/animstudio-exports",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "9540f0f34e6d"
+    },
+    {
+      "id": "editing",
+      "title": "Examiner, modifier et exporter",
+      "section": "Guide utilisateur",
+      "description": "Contrôler la lecture, ajuster une animation et l’adapter à un squelette cible.",
+      "parent": "overview",
+      "order": 5,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"playback\">Examiner la lecture<a class=\"heading-anchor\" href=\"#/fr/editing/playback\" aria-label=\"Lien vers Examiner la lecture\">#</a></h2><p>Lecteur d’animation ouvre automatiquement les générations terminées. Ouvrir une\nanimation accepte aussi un JSON de mouvement existant. Utilisez lecture/pause,\nposition, vitesse et boucle. Glissez pour orbiter, utilisez la molette pour zoomer\net le bouton du milieu pour déplacer la vue. La caméra libre utilise WASD/flèches ;\nF cadre le squelette. Maillage 3D inspecte les os exportés avec des réglages de\nscène et d’éclairage ; cette inspection séparée du maillage est statique.</p>\n<h2 id=\"edit\">Modifier et adapter<a class=\"heading-anchor\" href=\"#/fr/editing/edit\" aria-label=\"Lien vers Modifier et adapter\">#</a></h2><p>Modifier une animation accepte un JSON de mouvement ou un BVH. Choisissez début/fin,\nvitesse, images/s de sortie, miroir, lissage et raccord de boucle. Le raccord\ninterpole les extrémités ; il ne résout pas les contacts des pieds. Fin = 0 conserve\nla suite de la source.</p>\n<p>Adapter au squelette accepte une animation source, un JSON de squelette cible,\nune correspondance d’articulations et une échelle. Associez explicitement les\narticulations cibles et sources ; l’adaptation géométrique des directions n’est\npas un solveur universel de personnage. Le JSON cible décrit <code>names</code>, <code>parents</code>\net <code>offsets</code>, comme le squelette d’un JSON de mouvement. Le parent de la racine\nest -1 ; les parents précèdent leurs enfants. La correspondance associe le nom\ncible au nom source. Les unités BVH\nentrantes sont interprétées en mètres : utilisez une échelle de 0,01 pour une\nsource créée en centimètres.</p>\n<p>Vérifiez torsion, correspondances manquantes, échelle et contacts sur le personnage\nfinal. L’import FBX et l’import de personnages arbitraires GLB/GLTF avec skin ne sont pas pris en charge.</p>\n<h2 id=\"export\">Exporter le résultat<a class=\"heading-anchor\" href=\"#/fr/editing/export\" aria-label=\"Lien vers Exporter le résultat\">#</a></h2><p>Choisissez Exporter tous les résultats après traitement. Le lot contient\nanimation.motion.json, animation.bvh, animation.glb et report.json. Le JSON portable\nconserve la hiérarchie, les échantillons, les images/s et les quaternions locaux XYZW.\nLe BVH utilise des rotations intrinsèques ZXY. Le GLB contient l’animation et un\naperçu des os avec pondération, pas un personnage de jeu fini. Vérifiez axes et\nunités dans le logiciel de destination.</p>\n<p>Les sessions autonomes conservent leurs tâches. Les tâches IA sont temporaires :\nexportez les résultats souhaités avant leur clôture. Consultez\n<a href=\"#/fr/automation/lifecycle\">l’automatisation</a>.</p>\n",
+      "text": "Examiner la lecture # Lecteur d’animation ouvre automatiquement les générations terminées. Ouvrir une animation accepte aussi un JSON de mouvement existant. Utilisez lecture/pause, position, vitesse et boucle. Glissez pour orbiter, utilisez la molette pour zoomer et le bouton du milieu pour déplacer la vue. La caméra libre utilise WASD/flèches ; F cadre le squelette. Maillage 3D inspecte les os exportés avec des réglages de scène et d’éclairage ; cette inspection séparée du maillage est statique. Modifier et adapter # Modifier une animation accepte un JSON de mouvement ou un BVH. Choisissez début/fin, vitesse, images/s de sortie, miroir, lissage et raccord de boucle. Le raccord interpole les extrémités ; il ne résout pas les contacts des pieds. Fin = 0 conserve la suite de la source. Adapter au squelette accepte une animation source, un JSON de squelette cible, une correspondance d’articulations et une échelle. Associez explicitement les articulations cibles et sources ; l’adaptation géométrique des directions n’est pas un solveur universel de personnage. Le JSON cible décrit names , parents et offsets , comme le squelette d’un JSON de mouvement. Le parent de la racine est -1 ; les parents précèdent leurs enfants. La correspondance associe le nom cible au nom source. Les unités BVH entrantes sont interprétées en mètres : utilisez une échelle de 0,01 pour une source créée en centimètres. Vérifiez torsion, correspondances manquantes, échelle et contacts sur le personnage final. L’import FBX et l’import de personnages arbitraires GLB/GLTF avec skin ne sont pas pris en charge. Exporter le résultat # Choisissez Exporter tous les résultats après traitement. Le lot contient animation.motion.json, animation.bvh, animation.glb et report.json. Le JSON portable conserve la hiérarchie, les échantillons, les images/s et les quaternions locaux XYZW. Le BVH utilise des rotations intrinsèques ZXY. Le GLB contient l’animation et un aperçu des os avec pondération, pas un personnage de jeu fini. Vérifiez axes et unités dans le logiciel de destination. Les sessions autonomes conservent leurs tâches. Les tâches IA sont temporaires : exportez les résultats souhaités avant leur clôture. Consultez l’automatisation .",
+      "headings": [
+        {
+          "id": "playback",
+          "text": "Examiner la lecture",
+          "level": 2
+        },
+        {
+          "id": "edit",
+          "text": "Modifier et adapter",
+          "level": 2
+        },
+        {
+          "id": "export",
+          "text": "Exporter le résultat",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "playback",
+          "start": 22,
+          "end": 501
+        },
+        {
+          "anchor": "edit",
+          "start": 524,
+          "end": 1599
+        },
+        {
+          "anchor": "export",
+          "start": 1623,
+          "end": 2231
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/fr/automation/lifecycle"
+      ],
+      "kind": "guide",
+      "revision": "12b368b64837"
+    },
+    {
+      "id": "installation",
+      "title": "Installer et lancer",
+      "section": "Guide utilisateur",
+      "description": "Préparer le Python privé sous Windows ou Linux x64.",
+      "parent": "overview",
+      "order": 1,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"first-launch\">Premier lancement<a class=\"heading-anchor\" href=\"#/fr/installation/first-launch\" aria-label=\"Lien vers Premier lancement\">#</a></h2><p>Utilisez un dossier d’application accessible en écriture. Ne mélangez pas les\nenvironnements Python Windows et Linux. Le dépôt contient les wheels de plateforme\nCyToolsCore 0.15.1 ; les dépendances Python et les modèles facultatifs s’installent\nséparément. Aucun pilote système n’est installé.</p>\n<p>Sous Linux x64, installez Python 3.11 ou 3.12 avec venv et les bibliothèques de\nbureau. La cible est Ubuntu 24.04 ; une session graphique et OpenGL 3.3+ sont requis.\nDepuis le dossier de l’application, lancez :</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>sh</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-bash\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">./CyTools_AnimStudio.sh</span></code></pre></div><p>Le lanceur crée runtime/linux/python et installe les dépendances de l’application.\nZenity affiche la progression lorsqu’il est disponible. La commande\n<code>./CyTools_AnimStudio.sh --check-installation</code> indique les prérequis manquants ;\n<code>--repair</code> répare l’environnement privé.</p>\n<p>Sous Ubuntu 24.04, un administrateur peut installer les prérequis avec :</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>sh</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-bash\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token function\">sudo</span> <span class=\"token function\">apt</span> <span class=\"token function\">install</span> python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 <span class=\"token punctuation\">\\</span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">  libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 <span class=\"token function\">zenity</span></span></code></pre></div><p>Sous Windows x64, installez Python 3.11 ou 3.12 et préparez l’environnement privé\ndepuis PowerShell dans le dossier de l’application :</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\">py -3.12 -m venv runtime/python</span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\">runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl</span><span class=\"code-line\" id=\"code-3-L3\" data-line=\"3\">runtime/python/Scripts/python -m pip install -r app/requirements.txt</span><span class=\"code-line\" id=\"code-3-L4\" data-line=\"4\">./CyTools_AnimStudio.exe</span></code></pre></div><p>L’exécutable lance l’interpréteur privé. Il ne prépare pas un environnement Windows\nabsent. Sous Linux, préférez un système de fichiers natif à un volume Windows monté\ndans WSL pour accélérer l’installation et le chargement des modèles.</p>\n<h2 id=\"next\">Choisir la suite<a class=\"heading-anchor\" href=\"#/fr/installation/next\" aria-label=\"Lien vers Choisir la suite\">#</a></h2><p>Les préréglages procéduraux fonctionnent après installation des dépendances.\nPour la génération neuronale ou la capture, poursuivez avec\n<a href=\"#/fr/models/components\">les modèles et licences</a>. Options permet de sélectionner\nle français, un thème et la taille du texte.</p>\n<p>Conservez app, data, runtime, LICENCES et Documentation avec le lanceur. Exportez\nles résultats souhaités hors des espaces temporaires de tâches. Cette version ne\npropose ni macOS ni les architectures Linux autres que x86_64.</p>\n",
+      "text": "Premier lancement # Utilisez un dossier d’application accessible en écriture. Ne mélangez pas les environnements Python Windows et Linux. Le dépôt contient les wheels de plateforme CyToolsCore 0.15.1 ; les dépendances Python et les modèles facultatifs s’installent séparément. Aucun pilote système n’est installé. Sous Linux x64, installez Python 3.11 ou 3.12 avec venv et les bibliothèques de bureau. La cible est Ubuntu 24.04 ; une session graphique et OpenGL 3.3+ sont requis. Depuis le dossier de l’application, lancez : sh Copier ./CyTools_AnimStudio.sh Le lanceur crée runtime/linux/python et installe les dépendances de l’application. Zenity affiche la progression lorsqu’il est disponible. La commande ./CyTools_AnimStudio.sh --check-installation indique les prérequis manquants ; --repair répare l’environnement privé. Sous Ubuntu 24.04, un administrateur peut installer les prérequis avec : sh Copier sudo apt install python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \\ libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 zenity Sous Windows x64, installez Python 3.11 ou 3.12 et préparez l’environnement privé depuis PowerShell dans le dossier de l’application : powershell Copier py -3.12 -m venv runtime/python runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl runtime/python/Scripts/python -m pip install -r app/requirements.txt ./CyTools_AnimStudio.exe L’exécutable lance l’interpréteur privé. Il ne prépare pas un environnement Windows absent. Sous Linux, préférez un système de fichiers natif à un volume Windows monté dans WSL pour accélérer l’installation et le chargement des modèles. Choisir la suite # Les préréglages procéduraux fonctionnent après installation des dépendances. Pour la génération neuronale ou la capture, poursuivez avec les modèles et licences . Options permet de sélectionner le français, un thème et la taille du texte. Conservez app, data, runtime, LICENCES et Documentation avec le lanceur. Exportez les résultats souhaités hors des espaces temporaires de tâches. Cette version ne propose ni macOS ni les architectures Linux autres que x86_64. ./CyTools_AnimStudio.sh sudo apt install python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \\ libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 zenity py -3.12 -m venv runtime/python runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl runtime/python/Scripts/python -m pip install -r app/requirements.txt ./CyTools_AnimStudio.exe",
+      "headings": [
+        {
+          "id": "first-launch",
+          "text": "Premier lancement",
+          "level": 2
+        },
+        {
+          "id": "next",
+          "text": "Choisir la suite",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "code-2-L2",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4"
+      ],
+      "searchSections": [
+        {
+          "anchor": "first-launch",
+          "start": 20,
+          "end": 1690
+        },
+        {
+          "anchor": "next",
+          "start": 1710,
+          "end": 2174
+        }
+      ],
+      "languages": [
+        "bash",
+        "powershell"
+      ],
+      "code": "./CyTools_AnimStudio.sh\nsudo apt install python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \\\n  libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 zenity\npy -3.12 -m venv runtime/python\nruntime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl\nruntime/python/Scripts/python -m pip install -r app/requirements.txt\n./CyTools_AnimStudio.exe",
+      "assets": [],
+      "links": [
+        "#/fr/models/components"
+      ],
+      "kind": "guide",
+      "revision": "7718aecb271c"
+    },
+    {
+      "id": "models",
+      "title": "Modèles et licences",
+      "section": "Guide utilisateur",
+      "description": "Installer le modèle de pose, Kimodo et son encodeur de texte autorisé complet.",
+      "parent": "installation",
+      "order": 2,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"components\">Composants<a class=\"heading-anchor\" href=\"#/fr/models/components\" aria-label=\"Lien vers Composants\">#</a></h2><p>Ouvrez Installation. Sélectionnez un modèle, lisez ses conditions officielles et\nacceptez sa licence avant installation. Installer / reprendre / réparer vérifie le\npaquet épinglé. Vous pouvez aussi vérifier et référencer sur place un dossier local complet.</p>\n<table>\n<thead>\n<tr>\n<th>Composant</th>\n<th>Rôle</th>\n<th>Conditions</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>MediaPipe Pose Landmarker Lite</td>\n<td>Capture vidéo d’une seule personne</td>\n<td>Apache-2.0</td>\n</tr>\n<tr>\n<td>Code Kimodo</td>\n<td>Moteur de mouvement facultatif</td>\n<td>Apache-2.0</td>\n</tr>\n<tr>\n<td>Kimodo SOMA RP v1.2</td>\n<td>Poids neuronaux du mouvement</td>\n<td>NVIDIA Open Model License</td>\n</tr>\n<tr>\n<td>Meta-Llama-3-8B-Instruct</td>\n<td>Base de l’encodeur de texte</td>\n<td>Meta Llama 3 Community License et politique d’utilisation acceptable</td>\n</tr>\n<tr>\n<td>Adaptateur LLM2Vec MNTP</td>\n<td>Adaptation bidirectionnelle de l’encodeur</td>\n<td>Déclaration MIT ; la base conserve ses conditions Meta</td>\n</tr>\n<tr>\n<td>Adaptateur LLM2Vec supervisé</td>\n<td>Représentation du texte de mouvement</td>\n<td>Déclaration MIT ; la base conserve ses conditions Meta</td>\n</tr>\n</tbody></table>\n<p>Built with Meta Llama 3. Lisez les textes complets dans LICENCES et les pages\nofficielles du <a href=\"https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct\" target=\"_blank\" rel=\"noopener noreferrer\">modèle Meta</a>,\ndes <a href=\"https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2\" target=\"_blank\" rel=\"noopener noreferrer\">poids Kimodo</a> et de\n<a href=\"https://huggingface.co/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp\" target=\"_blank\" rel=\"noopener noreferrer\">LLM2Vec</a>.\nLa licence MIT de l’application ne remplace pas les conditions des modèles.</p>\n<h2 id=\"kimodo\">Activer Kimodo<a class=\"heading-anchor\" href=\"#/fr/models/kimodo\" aria-label=\"Lien vers Activer Kimodo\">#</a></h2><ol>\n<li>Installez le moteur Kimodo CPU ou CUDA facultatif dans Installation. CUDA exige\nun pilote NVIDIA compatible déjà présent ; les bibliothèques PyTorch restent privées.</li>\n<li>Installez ou référencez le paquet Kimodo SOMA RP v1.2 complet.</li>\n<li>Demandez l’accès Meta avec Demander l’accès Llama. Après acceptation, connectez\nce compte du système via l’outillage officiel Hugging Face.</li>\n<li>Lisez les conditions LLM2Vec, acceptez les licences de l’encodeur, puis choisissez\nInstaller / réparer l’encodeur de texte autorisé. Les trois composants sont requis.</li>\n<li>Revenez dans Texte vers animation, choisissez Kimodo et les périphériques de calcul.</li>\n</ol>\n<p>Les identifiants proviennent du stockage Hugging Face existant ou de l’environnement.\nNe les placez jamais dans une description, une configuration, un paramètre de tâche\nou un argument de ligne de commande. La génération charge l’encodeur installé hors\nligne ; aucun service Gradio séparé n’est nécessaire.</p>\n<h2 id=\"storage\">Stockage et mémoire<a class=\"heading-anchor\" href=\"#/fr/models/storage\" aria-label=\"Lien vers Stockage et mémoire\">#</a></h2><p>La base Llama et les adaptateurs occupent environ 16,4 Go ; Kimodo ajoute environ\n1,1 Gio. L’environnement du moteur exige de l’espace supplémentaire. Gardez une\nmarge pour les téléchargements, l’installation et les résultats. Model Hub peut\nrésoudre des modèles persistants vérifiés sans les copier dans les tâches. Son\nservice est facultatif et externe. Un Hub indisponible se distingue d’un modèle\nabsent. Aucun doublon n’est supprimé automatiquement.</p>\n<p>Avec les deux composants sur CUDA, le planificateur réserve 20 Gio de VRAM et\n24 Gio de RAM. Avec Encodeur de texte = CPU et générateur = CUDA, il réserve\n4 Gio de VRAM et jusqu’à 48 Gio de RAM. L’encodeur bfloat16 complet reste en RAM,\nsans quantification supplémentaire. L’encodage CPU peut être plus lent.\nLa génération neuronale entièrement sur CPU n’est pas validée.</p>\n",
+      "text": "Composants # Ouvrez Installation. Sélectionnez un modèle, lisez ses conditions officielles et acceptez sa licence avant installation. Installer / reprendre / réparer vérifie le paquet épinglé. Vous pouvez aussi vérifier et référencer sur place un dossier local complet. Composant Rôle Conditions MediaPipe Pose Landmarker Lite Capture vidéo d’une seule personne Apache-2.0 Code Kimodo Moteur de mouvement facultatif Apache-2.0 Kimodo SOMA RP v1.2 Poids neuronaux du mouvement NVIDIA Open Model License Meta-Llama-3-8B-Instruct Base de l’encodeur de texte Meta Llama 3 Community License et politique d’utilisation acceptable Adaptateur LLM2Vec MNTP Adaptation bidirectionnelle de l’encodeur Déclaration MIT ; la base conserve ses conditions Meta Adaptateur LLM2Vec supervisé Représentation du texte de mouvement Déclaration MIT ; la base conserve ses conditions Meta Built with Meta Llama 3. Lisez les textes complets dans LICENCES et les pages officielles du modèle Meta , des poids Kimodo et de LLM2Vec . La licence MIT de l’application ne remplace pas les conditions des modèles. Activer Kimodo # Installez le moteur Kimodo CPU ou CUDA facultatif dans Installation. CUDA exige un pilote NVIDIA compatible déjà présent ; les bibliothèques PyTorch restent privées. Installez ou référencez le paquet Kimodo SOMA RP v1.2 complet. Demandez l’accès Meta avec Demander l’accès Llama. Après acceptation, connectez ce compte du système via l’outillage officiel Hugging Face. Lisez les conditions LLM2Vec, acceptez les licences de l’encodeur, puis choisissez Installer / réparer l’encodeur de texte autorisé. Les trois composants sont requis. Revenez dans Texte vers animation, choisissez Kimodo et les périphériques de calcul. Les identifiants proviennent du stockage Hugging Face existant ou de l’environnement. Ne les placez jamais dans une description, une configuration, un paramètre de tâche ou un argument de ligne de commande. La génération charge l’encodeur installé hors ligne ; aucun service Gradio séparé n’est nécessaire. Stockage et mémoire # La base Llama et les adaptateurs occupent environ 16,4 Go ; Kimodo ajoute environ 1,1 Gio. L’environnement du moteur exige de l’espace supplémentaire. Gardez une marge pour les téléchargements, l’installation et les résultats. Model Hub peut résoudre des modèles persistants vérifiés sans les copier dans les tâches. Son service est facultatif et externe. Un Hub indisponible se distingue d’un modèle absent. Aucun doublon n’est supprimé automatiquement. Avec les deux composants sur CUDA, le planificateur réserve 20 Gio de VRAM et 24 Gio de RAM. Avec Encodeur de texte = CPU et générateur = CUDA, il réserve 4 Gio de VRAM et jusqu’à 48 Gio de RAM. L’encodeur bfloat16 complet reste en RAM, sans quantification supplémentaire. L’encodage CPU peut être plus lent. La génération neuronale entièrement sur CPU n’est pas validée.",
+      "headings": [
+        {
+          "id": "components",
+          "text": "Composants",
+          "level": 2
+        },
+        {
+          "id": "kimodo",
+          "text": "Activer Kimodo",
+          "level": 2
+        },
+        {
+          "id": "storage",
+          "text": "Stockage et mémoire",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "components",
+          "start": 13,
+          "end": 1081
+        },
+        {
+          "anchor": "kimodo",
+          "start": 1099,
+          "end": 2026
+        },
+        {
+          "anchor": "storage",
+          "start": 2049,
+          "end": 2875
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2",
+        "https://huggingface.co/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp"
+      ],
+      "kind": "guide",
+      "revision": "1b0e7ca78922"
+    },
+    {
+      "id": "overview",
+      "title": "AnimStudio",
+      "section": "Guide utilisateur",
+      "description": "Créer, examiner et exporter des animations de squelette pour le jeu vidéo.",
+      "order": 0,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"workspace\">Votre atelier d’animation<a class=\"heading-anchor\" href=\"#/fr/overview/workspace\" aria-label=\"Lien vers Votre atelier d’animation\">#</a></h2><p>CyTools_AnimStudio crée des animations de squelette à partir d’une description de\nmouvement en anglais ou d’une vidéo avec une seule personne. Examinez le squelette,\nmodifiez le rythme et exportez en BVH, GLB animé ou JSON de mouvement portable.\nL’interface utilise CyUI et Dear ImGui.</p>\n<p>Commencez par <a href=\"#/fr/installation/first-launch\">l’installation</a>, puis choisissez\n<a href=\"#/fr/text/generate\">le texte vers animation</a> ou <a href=\"#/fr/video/capture\">la vidéo vers animation</a>.\nLes six préréglages procéduraux fonctionnent sans poids de modèle ; Kimodo fournit\nla génération neuronale après installation de son moteur et des modèles autorisés.</p>\n<figure data-cydoc-module=\"image\" data-cydoc-id=\"player\" data-config=\"{&quot;id&quot;:&quot;player&quot;,&quot;src&quot;:&quot;assets/player-fr.png&quot;,&quot;alt&quot;:&quot;AnimStudio affiche une marche de squelette dans son lecteur d’animation.&quot;,&quot;controls&quot;:&quot;minimal&quot;}\"><img src=\"assets/player-fr.png\" alt=\"AnimStudio affiche une marche de squelette dans son lecteur d’animation.\" loading=\"lazy\" decoding=\"async\"></figure><h2 id=\"workflow\">Un parcours concret<a class=\"heading-anchor\" href=\"#/fr/overview/workflow\" aria-label=\"Lien vers Un parcours concret\">#</a></h2><ol>\n<li>Choisissez un générateur et une entrée courte.</li>\n<li>Réglez la durée, la graine et les périphériques de calcul, puis générez.</li>\n<li>Examinez le résultat dans Lecteur d’animation, surtout les pieds et les rotations.</li>\n<li>Découpez, changez la vitesse ou appliquez un miroir dans Modifier une animation.\nAdaptez au squelette cible avec une correspondance explicite.</li>\n<li>Exportez et vérifiez le résultat sur le personnage final dans votre moteur de jeu.</li>\n</ol>\n<p>Les sorties utilisent le mètre, Y vers le haut et des quaternions locaux XYZW.\nLe GLB contient un aperçu des os animé ; ce n’est pas un personnage importé.\nL’import FBX et l’import de personnages arbitraires avec skin ne sont pas fournis.\nLes contacts et la torsion des os nécessitent une vérification.</p>\n<h2 id=\"help\">Trouver de l’aide<a class=\"heading-anchor\" href=\"#/fr/overview/help\" aria-label=\"Lien vers Trouver de l’aide\">#</a></h2><p>Appuyez sur F1 ou choisissez Aide (F1) pour la page courante. Options règle la\nlangue, le thème et la taille du texte. Ce manuel s’ouvre localement ; conservez\ntout son dossier Documentation. La recherche et Ctrl+K permettent de trouver une\ntâche. L’agrandissement des images reste dans le lecteur ; Échap le ferme.\nConsultez <a href=\"#/fr/troubleshooting/startup\">le dépannage</a>.</p>\n",
+      "text": "Votre atelier d’animation # CyTools_AnimStudio crée des animations de squelette à partir d’une description de mouvement en anglais ou d’une vidéo avec une seule personne. Examinez le squelette, modifiez le rythme et exportez en BVH, GLB animé ou JSON de mouvement portable. L’interface utilise CyUI et Dear ImGui. Commencez par l’installation , puis choisissez le texte vers animation ou la vidéo vers animation . Les six préréglages procéduraux fonctionnent sans poids de modèle ; Kimodo fournit la génération neuronale après installation de son moteur et des modèles autorisés. Un parcours concret # Choisissez un générateur et une entrée courte. Réglez la durée, la graine et les périphériques de calcul, puis générez. Examinez le résultat dans Lecteur d’animation, surtout les pieds et les rotations. Découpez, changez la vitesse ou appliquez un miroir dans Modifier une animation. Adaptez au squelette cible avec une correspondance explicite. Exportez et vérifiez le résultat sur le personnage final dans votre moteur de jeu. Les sorties utilisent le mètre, Y vers le haut et des quaternions locaux XYZW. Le GLB contient un aperçu des os animé ; ce n’est pas un personnage importé. L’import FBX et l’import de personnages arbitraires avec skin ne sont pas fournis. Les contacts et la torsion des os nécessitent une vérification. Trouver de l’aide # Appuyez sur F1 ou choisissez Aide (F1) pour la page courante. Options règle la langue, le thème et la taille du texte. Ce manuel s’ouvre localement ; conservez tout son dossier Documentation. La recherche et Ctrl+K permettent de trouver une tâche. L’agrandissement des images reste dans le lecteur ; Échap le ferme. Consultez le dépannage .",
+      "headings": [
+        {
+          "id": "workspace",
+          "text": "Votre atelier d’animation",
+          "level": 2
+        },
+        {
+          "id": "workflow",
+          "text": "Un parcours concret",
+          "level": 2
+        },
+        {
+          "id": "help",
+          "text": "Trouver de l’aide",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workspace",
+          "start": 28,
+          "end": 579
+        },
+        {
+          "anchor": "workflow",
+          "start": 602,
+          "end": 1333
+        },
+        {
+          "anchor": "help",
+          "start": 1354,
+          "end": 1694
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [
+        "assets/player-fr.png"
+      ],
+      "links": [
+        "#/fr/installation/first-launch",
+        "#/fr/text/generate",
+        "#/fr/video/capture",
+        "#/fr/troubleshooting/startup"
+      ],
+      "kind": "guide",
+      "revision": "b11e01eb364b"
+    },
+    {
+      "id": "settings",
+      "title": "Options et mises à jour",
+      "section": "Guide utilisateur",
+      "description": "Enregistrer les configurations, choisir la langue et gérer les mises à jour.",
+      "parent": "overview",
+      "order": 6,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"recipes\">Apparence et configurations<a class=\"heading-anchor\" href=\"#/fr/settings/recipes\" aria-label=\"Lien vers Apparence et configurations\">#</a></h2><p>Options conserve la langue anglais/français, le thème et la taille du texte et\naffiche les licences par composant. Enregistrez la configuration de génération\ncourante en JSON versionné, puis rechargez-la pour restaurer l’opération et le\nformulaire. Le chargement ne lance aucun traitement. L’enregistrement automatique\nfacultatif conserve les réglages lors de la soumission d’une génération.\nLes configurations excluent identifiants et poids ; les chemins de modèles\nréférencés doivent exister sur la machine destinataire. Le choix des périphériques\nfait partie de la configuration.</p>\n<p>Le Python privé reste propre à cette application. Emplacement de cache et\ninstallation partagée persistante des modèles sont des réglages distincts.\nChanger de stockage ne déplace pas les modèles, ne remplace pas les bibliothèques\nCUDA de PyTorch et ne modifie pas le pilote système.</p>\n<h2 id=\"updates\">Mises à jour de l’application<a class=\"heading-anchor\" href=\"#/fr/settings/updates\" aria-label=\"Lien vers Mises à jour de l’application\">#</a></h2><p>Dans Mises à jour, indiquez <code>MrMybal/CyTools_AnimStudio</code> comme dépôt de l’application.\nLa vérification automatique est facultative. Vérifier les mises à jour lit les\nmétadonnées des versions applicatives publiées. Un commit de sources n’est pas\nune mise à jour installable. Sans fichiers de version compatibles, aucune mise\nà jour ne peut être préparée.</p>\n<p>Télécharger et préparer la mise à jour vérifie plateforme, identité, ABI,\ndépendances, taille et SHA-256 avant de préparer un ZIP limité à app.\nL’activation a lieu au prochain lancement. Les données et l’application précédente\nsont conservées. Restaurer la version précédente prépare le retour au redémarrage.\nLes fichiers Windows ne peuvent pas mettre à jour Linux.</p>\n<p>Une modification des dépendances exige un environnement privé compatible plutôt\nque le remplacement de l’environnement actif. Conservez séparément les exports\nsouhaités avant de changer de version.</p>\n",
+      "text": "Apparence et configurations # Options conserve la langue anglais/français, le thème et la taille du texte et affiche les licences par composant. Enregistrez la configuration de génération courante en JSON versionné, puis rechargez-la pour restaurer l’opération et le formulaire. Le chargement ne lance aucun traitement. L’enregistrement automatique facultatif conserve les réglages lors de la soumission d’une génération. Les configurations excluent identifiants et poids ; les chemins de modèles référencés doivent exister sur la machine destinataire. Le choix des périphériques fait partie de la configuration. Le Python privé reste propre à cette application. Emplacement de cache et installation partagée persistante des modèles sont des réglages distincts. Changer de stockage ne déplace pas les modèles, ne remplace pas les bibliothèques CUDA de PyTorch et ne modifie pas le pilote système. Mises à jour de l’application # Dans Mises à jour, indiquez MrMybal/CyTools_AnimStudio comme dépôt de l’application. La vérification automatique est facultative. Vérifier les mises à jour lit les métadonnées des versions applicatives publiées. Un commit de sources n’est pas une mise à jour installable. Sans fichiers de version compatibles, aucune mise à jour ne peut être préparée. Télécharger et préparer la mise à jour vérifie plateforme, identité, ABI, dépendances, taille et SHA-256 avant de préparer un ZIP limité à app. L’activation a lieu au prochain lancement. Les données et l’application précédente sont conservées. Restaurer la version précédente prépare le retour au redémarrage. Les fichiers Windows ne peuvent pas mettre à jour Linux. Une modification des dépendances exige un environnement privé compatible plutôt que le remplacement de l’environnement actif. Conservez séparément les exports souhaités avant de changer de version.",
+      "headings": [
+        {
+          "id": "recipes",
+          "text": "Apparence et configurations",
+          "level": 2
+        },
+        {
+          "id": "updates",
+          "text": "Mises à jour de l’application",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "recipes",
+          "start": 30,
+          "end": 896
+        },
+        {
+          "anchor": "updates",
+          "start": 929,
+          "end": 1845
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "770ed7738f67"
+    },
+    {
+      "id": "text",
+      "title": "Texte vers animation",
+      "section": "Guide utilisateur",
+      "description": "Générer depuis un préréglage procédural ou une description de mouvement Kimodo.",
+      "parent": "overview",
+      "order": 3,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"generate\">Générer une animation<a class=\"heading-anchor\" href=\"#/fr/text/generate\" aria-label=\"Lien vers Générer une animation\">#</a></h2><p>Ouvrez Texte vers animation. Choisissez Procédural pour les six actions fixes :\nmarche, course, repos, saut, signe de la main et accroupissement. Ce sont des\npréréglages déterministes, sans compréhension générale du texte. Choisissez\nKimodo pour la génération neuronale après <a href=\"#/fr/models/kimodo\">sa préparation</a>.</p>\n<p>Pour Kimodo, rédigez une description concrète en anglais, par exemple\n<code>A person walks forward.</code> Commencez avec 3 secondes, 30 images/s, la graine 42,\n50 étapes de débruitage et un guidage de 2. Choisissez CUDA pour le générateur\nlorsqu’il est disponible. Auto suit le générateur pour l’encodage du texte ;\nchoisissez CPU pour l’encodeur si la VRAM libre est limitée. L’animation sur place\nsupprime le déplacement de la racine ; désactivez-la pour conserver la translation.</p>\n<p>Choisissez Générer l’animation. La tâche affiche sa progression et son annulation.\nUn résultat terminé s’ouvre dans Lecteur d’animation. Le périphérique et le placement\nde l’encodeur indiqués correspondent au worker réel. L’annulation conserve les\nréservations jusqu’à l’arrêt du worker. Un refus de ressources ne lance pas la génération.</p>\n<h2 id=\"quality\">Améliorer le résultat<a class=\"heading-anchor\" href=\"#/fr/text/quality\" aria-label=\"Lien vers Améliorer le résultat\">#</a></h2><p>Examinez le glissement des pieds, les contacts, les rotations et la torsion des\nmembres sur le personnage final. Essayez une description plus précise ou une autre\ngraine, puis comparez les animations. Davantage d’étapes ne garantit pas un meilleur\nrésultat. La correction native des contacts est désactivée. Le générateur neuronal\net l’adaptation au squelette ne garantissent pas une animation prête pour la production.</p>\n<p>Enregistrer la configuration courante conserve l’opération et ses paramètres.\nLa charger restaure le formulaire sans lancer de tâche. Consultez\n<a href=\"#/fr/settings/recipes\">les options</a> et <a href=\"#/fr/editing/edit\">l’édition</a> pour poursuivre.</p>\n",
+      "text": "Générer une animation # Ouvrez Texte vers animation. Choisissez Procédural pour les six actions fixes : marche, course, repos, saut, signe de la main et accroupissement. Ce sont des préréglages déterministes, sans compréhension générale du texte. Choisissez Kimodo pour la génération neuronale après sa préparation . Pour Kimodo, rédigez une description concrète en anglais, par exemple A person walks forward. Commencez avec 3 secondes, 30 images/s, la graine 42, 50 étapes de débruitage et un guidage de 2. Choisissez CUDA pour le générateur lorsqu’il est disponible. Auto suit le générateur pour l’encodage du texte ; choisissez CPU pour l’encodeur si la VRAM libre est limitée. L’animation sur place supprime le déplacement de la racine ; désactivez-la pour conserver la translation. Choisissez Générer l’animation. La tâche affiche sa progression et son annulation. Un résultat terminé s’ouvre dans Lecteur d’animation. Le périphérique et le placement de l’encodeur indiqués correspondent au worker réel. L’annulation conserve les réservations jusqu’à l’arrêt du worker. Un refus de ressources ne lance pas la génération. Améliorer le résultat # Examinez le glissement des pieds, les contacts, les rotations et la torsion des membres sur le personnage final. Essayez une description plus précise ou une autre graine, puis comparez les animations. Davantage d’étapes ne garantit pas un meilleur résultat. La correction native des contacts est désactivée. Le générateur neuronal et l’adaptation au squelette ne garantissent pas une animation prête pour la production. Enregistrer la configuration courante conserve l’opération et ses paramètres. La charger restaure le formulaire sans lancer de tâche. Consultez les options et l’édition pour poursuivre.",
+      "headings": [
+        {
+          "id": "generate",
+          "text": "Générer une animation",
+          "level": 2
+        },
+        {
+          "id": "quality",
+          "text": "Améliorer le résultat",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "generate",
+          "start": 24,
+          "end": 1126
+        },
+        {
+          "anchor": "quality",
+          "start": 1151,
+          "end": 1756
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/fr/models/kimodo",
+        "#/fr/settings/recipes",
+        "#/fr/editing/edit"
+      ],
+      "kind": "guide",
+      "revision": "6ecd71a13ca8"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Dépannage",
+      "section": "Guide utilisateur",
+      "description": "Résoudre les problèmes de lancement, d’accès aux modèles, de ressources et de mouvement.",
+      "parent": "overview",
+      "order": 8,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"startup\">L’application ne s’ouvre pas<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/startup\" aria-label=\"Lien vers L’application ne s’ouvre pas\">#</a></h2><p>Vérifiez que le lanceur se trouve avec app et runtime. Sous Windows, préparez le\nPython privé comme indiqué dans <a href=\"#/fr/installation/first-launch\">l’installation</a>.\nSous Linux, lancez <code>--check-installation</code> et corrigez les prérequis manquants.\nUne session graphique et OpenGL sont requis. Consultez data/logs/startup.log ou\nlinux-setup.log pour l’erreur exacte. Après ouverture, Journal de l’application\npropose un texte sélectionnable et des commandes de copie. Relisez les journaux\navant de les partager.</p>\n<h2 id=\"models\">Kimodo ne génère pas<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/models\" aria-label=\"Lien vers Kimodo ne génère pas\">#</a></h2><p>Vérifiez le paquet de mouvement et les trois composants de l’encodeur dans\nInstallation. Demandez l’accès au dépôt exact Meta-Llama-3-8B-Instruct et connectez\nle même compte système que celui qui lance AnimStudio. L’acceptation d’un autre\nLlama ne prouve pas l’accès à ce modèle. Relancez l’installation de l’encodeur\nautorisé après acceptation. N’envoyez aucun jeton dans un chat ou une configuration.</p>\n<p>Un Model Hub facultatif déconnecté ne signifie pas que les modèles locaux sont\nabsents. Utilisez au besoin des références locales vérifiées, puis synchronisez\nquand le service redevient disponible. Le moteur Kimodo privé et le périphérique\nCPU/CUDA choisi doivent aussi être installés ; les poids seuls n’installent pas\nles dépendances Python.</p>\n<h2 id=\"resources\">La mémoire est insuffisante<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/resources\" aria-label=\"Lien vers La mémoire est insuffisante\">#</a></h2><p>Vérifiez la mémoire libre, y compris celle occupée par les autres applications.\nUtilisez l’encodeur de texte sur CPU et le générateur de mouvement sur CUDA si la\nVRAM manque et que la RAM est disponible. Le planificateur refuse le lancement\nlorsque la réservation ne tient pas. Consultez <a href=\"#/fr/models/storage\">les profils mémoire</a>.\nRéduire la durée de sortie ne supprime pas la mémoire nécessaire à la base Llama.\nLa génération sémantique entièrement sur CPU reste non validée.</p>\n<h2 id=\"motion\">L’animation nécessite une correction<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/motion\" aria-label=\"Lien vers L’animation nécessite une correction\">#</a></h2><p>Pour le texte, précisez la description anglaise et changez de graine. Pour la vidéo,\nexaminez les nombres d’images détectées et essayez une vue plus lisible. Vérifiez\nunités, hiérarchie et correspondance des articulations lors de l’adaptation.\nLe générateur ne garantit ni les contacts ni un rig universel. Examinez et finalisez\nle mouvement dans votre logiciel d’animation de destination.</p>\n",
+      "text": "L’application ne s’ouvre pas # Vérifiez que le lanceur se trouve avec app et runtime. Sous Windows, préparez le Python privé comme indiqué dans l’installation . Sous Linux, lancez --check-installation et corrigez les prérequis manquants. Une session graphique et OpenGL sont requis. Consultez data/logs/startup.log ou linux-setup.log pour l’erreur exacte. Après ouverture, Journal de l’application propose un texte sélectionnable et des commandes de copie. Relisez les journaux avant de les partager. Kimodo ne génère pas # Vérifiez le paquet de mouvement et les trois composants de l’encodeur dans Installation. Demandez l’accès au dépôt exact Meta-Llama-3-8B-Instruct et connectez le même compte système que celui qui lance AnimStudio. L’acceptation d’un autre Llama ne prouve pas l’accès à ce modèle. Relancez l’installation de l’encodeur autorisé après acceptation. N’envoyez aucun jeton dans un chat ou une configuration. Un Model Hub facultatif déconnecté ne signifie pas que les modèles locaux sont absents. Utilisez au besoin des références locales vérifiées, puis synchronisez quand le service redevient disponible. Le moteur Kimodo privé et le périphérique CPU/CUDA choisi doivent aussi être installés ; les poids seuls n’installent pas les dépendances Python. La mémoire est insuffisante # Vérifiez la mémoire libre, y compris celle occupée par les autres applications. Utilisez l’encodeur de texte sur CPU et le générateur de mouvement sur CUDA si la VRAM manque et que la RAM est disponible. Le planificateur refuse le lancement lorsque la réservation ne tient pas. Consultez les profils mémoire . Réduire la durée de sortie ne supprime pas la mémoire nécessaire à la base Llama. La génération sémantique entièrement sur CPU reste non validée. L’animation nécessite une correction # Pour le texte, précisez la description anglaise et changez de graine. Pour la vidéo, examinez les nombres d’images détectées et essayez une vue plus lisible. Vérifiez unités, hiérarchie et correspondance des articulations lors de l’adaptation. Le générateur ne garantit ni les contacts ni un rig universel. Examinez et finalisez le mouvement dans votre logiciel d’animation de destination.",
+      "headings": [
+        {
+          "id": "startup",
+          "text": "L’application ne s’ouvre pas",
+          "level": 2
+        },
+        {
+          "id": "models",
+          "text": "Kimodo ne génère pas",
+          "level": 2
+        },
+        {
+          "id": "resources",
+          "text": "La mémoire est insuffisante",
+          "level": 2
+        },
+        {
+          "id": "motion",
+          "text": "L’animation nécessite une correction",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "startup",
+          "start": 31,
+          "end": 500
+        },
+        {
+          "anchor": "models",
+          "start": 524,
+          "end": 1270
+        },
+        {
+          "anchor": "resources",
+          "start": 1301,
+          "end": 1756
+        },
+        {
+          "anchor": "motion",
+          "start": 1796,
+          "end": 2185
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/fr/installation/first-launch",
+        "#/fr/models/storage"
+      ],
+      "kind": "guide",
+      "revision": "a871a992d020"
+    },
+    {
+      "id": "video",
+      "title": "Vidéo vers animation",
+      "section": "Guide utilisateur",
+      "description": "Capturer la pose d’une personne avec MediaPipe Pose Lite.",
+      "parent": "overview",
+      "order": 4,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"capture\">Capturer une performance<a class=\"heading-anchor\" href=\"#/fr/video/capture\" aria-label=\"Lien vers Capturer une performance\">#</a></h2><p>Installez Pose Lite dans Installation, puis ouvrez Vidéo vers animation. Parcourez\nles fichiers pour choisir une vidéo locale. Les chemins absolus sont acceptés et\nimportés de façon privée pour la tâche. Aucune seconde copie manuelle n’est nécessaire.</p>\n<p>Réglez la plage début/fin, les images/s en sortie, le lissage et la confiance minimale.\nFin = 0 utilise toute la plage disponible. Examinez les dimensions source et\ntraitées affichées par l’analyse. Le rapport conserve les nombres d’images décodées\net détectées ainsi que la résolution réelle traitée. Choisissez Générer l’animation,\npuis examinez le résultat dans le lecteur.</p>\n<h2 id=\"footage\">Choisir une vidéo adaptée<a class=\"heading-anchor\" href=\"#/fr/video/footage\" aria-label=\"Lien vers Choisir une vidéo adaptée\">#</a></h2><p>Utilisez une seule personne visible, une caméra fixe, un bon éclairage et une vue\ndu corps entier. Les occultations et les mouvements rapides peuvent réduire la\nprécision. Les poses manquantes sont interpolées, ce qui peut lisser une action\nréelle. Le mouvement de racine est centré sur les hanches : le déplacement absolu\nde la caméra n’est pas reconstruit. Les mains, les doigts et le visage ne sont pas\nsuivis. La torsion des os est estimée. Ce parcours n’est pas un système complet de\ncapture de mouvement avec plusieurs caméras.</p>\n<p>Si le résultat est instable, raccourcissez la séquence, vérifiez les nombres de\ndétections, ajustez lissage et confiance et essayez une vidéo plus lisible.\nAugmenter les images/s de sortie n’ajoute pas de poses observées.\nConsultez <a href=\"#/fr/editing/export\">l’édition et l’export</a>.</p>\n",
+      "text": "Capturer une performance # Installez Pose Lite dans Installation, puis ouvrez Vidéo vers animation. Parcourez les fichiers pour choisir une vidéo locale. Les chemins absolus sont acceptés et importés de façon privée pour la tâche. Aucune seconde copie manuelle n’est nécessaire. Réglez la plage début/fin, les images/s en sortie, le lissage et la confiance minimale. Fin = 0 utilise toute la plage disponible. Examinez les dimensions source et traitées affichées par l’analyse. Le rapport conserve les nombres d’images décodées et détectées ainsi que la résolution réelle traitée. Choisissez Générer l’animation, puis examinez le résultat dans le lecteur. Choisir une vidéo adaptée # Utilisez une seule personne visible, une caméra fixe, un bon éclairage et une vue du corps entier. Les occultations et les mouvements rapides peuvent réduire la précision. Les poses manquantes sont interpolées, ce qui peut lisser une action réelle. Le mouvement de racine est centré sur les hanches : le déplacement absolu de la caméra n’est pas reconstruit. Les mains, les doigts et le visage ne sont pas suivis. La torsion des os est estimée. Ce parcours n’est pas un système complet de capture de mouvement avec plusieurs caméras. Si le résultat est instable, raccourcissez la séquence, vérifiez les nombres de détections, ajustez lissage et confiance et essayez une vidéo plus lisible. Augmenter les images/s de sortie n’ajoute pas de poses observées. Consultez l’édition et l’export .",
+      "headings": [
+        {
+          "id": "capture",
+          "text": "Capturer une performance",
+          "level": 2
+        },
+        {
+          "id": "footage",
+          "text": "Choisir une vidéo adaptée",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "capture",
+          "start": 27,
+          "end": 655
+        },
+        {
+          "anchor": "footage",
+          "start": 684,
+          "end": 1473
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/fr/editing/export"
+      ],
+      "kind": "guide",
+      "revision": "7f67a7939475"
+    }
+  ]
+}

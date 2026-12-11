@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "1.0",
+  "id": "cy.tools.animstudio",
+  "name": "CyTools_AnimStudio",
+  "version": "0.3.0",
+  "description": "Skeletal animation authoring: text, single-person video capture, retarget, edit and BVH/glTF export.",
+  "vendor": "Cyberalien",
+  "author": "Cyberalien",
+  "license": "MIT",
+  "categories": [
+    "animation",
+    "3d",
+    "game-development"
+  ],
+  "repository": "https://github.com/MrMybal/CyTools_AnimStudio",
+  "documentation": "Documentation/Documentation.html",
+  "tags": [
+    "motion",
+    "bvh",
+    "gltf",
+    "mocap",
+    "skeleton",
+    "text-to-animation",
+    "video-to-animation"
+  ],
+  "executable": "runtime/python/Scripts/python.exe app/tool.py",
+  "standaloneExecutable": "CyTools_AnimStudio.exe",
+  "interfaces": [
+    "ImGui",
+    "CLI",
+    "JSONL",
+    "HTTP",
+    "MCP"
+  ],
+  "capabilities": [
+    "jobs",
+    "cancellation",
+    "progress",
+    "task-files"
+  ],
+  "platforms": [
+    {
+      "os": "Windows",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CPU",
+        "CUDA"
+      ]
+    },
+    {
+      "os": "Linux",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CPU",
+        "CUDA"
+      ]
+    },
+    {
+      "os": "macOS",
+      "architecture": "ARM64",
+      "status": "Unknown",
+      "computeBackends": [
+        "CPU"
+      ]
+    }
+  ],
+  "concurrency": {
+    "policy": "Concurrent",
+    "maxWorkers": 2
+  },
+  "backends": [],
+  "runtimeRequirements": [],
+  "operations": [
+    {
+      "id": "text_to_animation",
+      "name": "Text to animation",
+      "description": "Create game skeletal animation from text. Procedural is a six-preset keyword authoring engine, not AI. Kimodo uses a separately installed commercial model and offline Llama 3 / LLM2Vec encoder in its private worker.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "English prompt for Kimodo; one walk/run/idle/jump/wave/crouch keyword (EN/FR) for procedural.",
+            "minLength": 1,
+            "maxLength": 4000,
+            "x-cy-kind": "MultilineString"
+          },
+          "engine": {
+            "type": "string",
+            "description": "Actual generation engine; never silently falls back.",
+            "enum": [
+              "procedural",
+              "kimodo"
+            ],
+            "default": "procedural"
+          },
+          "duration_seconds": {
+            "type": "number",
+            "description": "Requested clip duration in seconds; Kimodo maximum 10.",
+            "minimum": 0.2,
+            "maximum": 30,
+            "default": 3.0
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Output frames per second.",
+            "enum": [
+              24,
+              25,
+              30,
+              50,
+              60
+            ],
+            "default": 30
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Random seed applied to the selected engine.",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "default": 42
+          },
+          "device": {
+            "type": "string",
+            "description": "Applied compute device. Procedural is CPU only; CUDA requires a compatible private Torch build.",
+            "enum": [
+              "cpu",
+              "cuda"
+            ],
+            "default": "cpu"
+          },
+          "text_encoder_device": {
+            "type": "string",
+            "description": "Kimodo text encoder placement. Auto follows the motion generator device. CPU keeps the full encoder in RAM and needs less VRAM.",
+            "enum": [
+              "auto",
+              "cpu",
+              "cuda"
+            ],
+            "default": "auto"
+          },
+          "in_place": {
+            "type": "boolean",
+            "description": "Remove horizontal root translation from the result.",
+            "default": true
+          },
+          "intensity": {
+            "type": "number",
+            "description": "Procedural motion amplitude; not applied by Kimodo.",
+            "minimum": 0.1,
+            "maximum": 1.5,
+            "default": 1.0
+          },
+          "steps": {
+            "type": "integer",
+            "description": "Kimodo DDIM denoising steps.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "guidance": {
+            "type": "number",
+            "description": "Kimodo text classifier-free guidance.",
+            "minimum": 0,
+            "maximum": 10,
+            "default": 2.0
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "procedural"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "device": {
+                  "const": "cpu"
+                },
+                "text_encoder_device": {
+                  "const": "auto"
+                },
+                "steps": {
+                  "const": 50
+                },
+                "guidance": {
+                  "const": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "kimodo"
+                }
+              },
+              "required": [
+                "engine"
+              ]
+            },
+            "then": {
+              "properties": {
+                "duration_seconds": {
+                  "maximum": 10
+                },
+                "intensity": {
+                  "const": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "motion_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+          },
+          "bvh_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+          },
+          "glb_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "JSON provenance, quality limits and execution report."
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "joints": {
+            "type": "integer"
+          },
+          "duration_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "motion_file",
+          "bvh_file",
+          "glb_file",
+          "report_file",
+          "frames",
+          "fps",
+          "joints",
+          "duration_seconds"
+        ]
+      },
+      "outputs": [
+        {
+          "id": "motion_file",
+          "type": "File",
+          "name": "motion_file",
+          "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+        },
+        {
+          "id": "bvh_file",
+          "type": "File",
+          "name": "bvh_file",
+          "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+        },
+        {
+          "id": "glb_file",
+          "type": "File",
+          "name": "glb_file",
+          "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+        },
+        {
+          "id": "report_file",
+          "type": "File",
+          "name": "report_file",
+          "description": "JSON provenance, quality limits and execution report."
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "video_to_animation",
+      "name": "Video to animation",
+      "description": "Capture one human from a local video using MediaPipe Pose Lite on CPU; recover joint swing, preserve bone lengths and export hip-centred motion. No camera-space root travel, facial motion or fingers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "description": "Input MP4/AVI/MOV/WebM video, at most 2 GiB. Absolute local paths are imported automatically into the task.",
+            "minLength": 1,
+            "x-cy-kind": "File"
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Output frames per second.",
+            "enum": [
+              24,
+              25,
+              30,
+              50,
+              60
+            ],
+            "default": 30
+          },
+          "start_seconds": {
+            "type": "number",
+            "description": "First source time in seconds.",
+            "minimum": 0,
+            "maximum": 86400,
+            "default": 0.0
+          },
+          "end_seconds": {
+            "type": "number",
+            "description": "Last source time; zero uses the end. Selected range maximum 120 seconds.",
+            "minimum": 0,
+            "maximum": 86400,
+            "default": 0.0
+          },
+          "smoothing_seconds": {
+            "type": "number",
+            "description": "Gaussian smoothing sigma in seconds, zero disables.",
+            "minimum": 0,
+            "maximum": 0.5,
+            "default": 0.06
+          },
+          "min_confidence": {
+            "type": "number",
+            "description": "Detection, presence, tracking and per-frame confidence threshold.",
+            "minimum": 0.1,
+            "maximum": 0.99,
+            "default": 0.5
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "motion_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+          },
+          "bvh_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+          },
+          "glb_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "JSON provenance, quality limits and execution report."
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "joints": {
+            "type": "integer"
+          },
+          "duration_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "motion_file",
+          "bvh_file",
+          "glb_file",
+          "report_file",
+          "frames",
+          "fps",
+          "joints",
+          "duration_seconds"
+        ]
+      },
+      "outputs": [
+        {
+          "id": "motion_file",
+          "type": "File",
+          "name": "motion_file",
+          "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+        },
+        {
+          "id": "bvh_file",
+          "type": "File",
+          "name": "bvh_file",
+          "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+        },
+        {
+          "id": "glb_file",
+          "type": "File",
+          "name": "glb_file",
+          "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+        },
+        {
+          "id": "report_file",
+          "type": "File",
+          "name": "report_file",
+          "description": "JSON provenance, quality limits and execution report."
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "edit_animation",
+      "name": "Edit animation",
+      "description": "Crop, resample, change speed, mirror or blend the end into the first pose for a game animation loop.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "motion_file": {
+            "type": "string",
+            "description": "BVH or cytools-motion JSON. Absolute local paths are imported automatically into the task.",
+            "minLength": 1,
+            "x-cy-kind": "File"
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Output frames per second.",
+            "enum": [
+              24,
+              25,
+              30,
+              50,
+              60
+            ],
+            "default": 30
+          },
+          "start_seconds": {
+            "type": "number",
+            "description": "First time in seconds.",
+            "minimum": 0,
+            "default": 0.0
+          },
+          "end_seconds": {
+            "type": "number",
+            "description": "Last time in seconds; zero uses the end.",
+            "minimum": 0,
+            "default": 0.0
+          },
+          "speed": {
+            "type": "number",
+            "description": "Playback speed multiplier.",
+            "minimum": 0.1,
+            "maximum": 4,
+            "default": 1.0
+          },
+          "mirror": {
+            "type": "boolean",
+            "description": "Reflect X and swap matching Left/Right joint names.",
+            "default": false
+          },
+          "in_place": {
+            "type": "boolean",
+            "description": "Keep horizontal root position fixed.",
+            "default": false
+          },
+          "loop_blend_seconds": {
+            "type": "number",
+            "description": "Blend the final interval to the first pose; zero disables.",
+            "minimum": 0,
+            "maximum": 2,
+            "default": 0.0
+          }
+        },
+        "required": [
+          "motion_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "motion_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+          },
+          "bvh_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+          },
+          "glb_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "JSON provenance, quality limits and execution report."
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "joints": {
+            "type": "integer"
+          },
+          "duration_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "motion_file",
+          "bvh_file",
+          "glb_file",
+          "report_file",
+          "frames",
+          "fps",
+          "joints",
+          "duration_seconds"
+        ]
+      },
+      "outputs": [
+        {
+          "id": "motion_file",
+          "type": "File",
+          "name": "motion_file",
+          "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+        },
+        {
+          "id": "bvh_file",
+          "type": "File",
+          "name": "bvh_file",
+          "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+        },
+        {
+          "id": "glb_file",
+          "type": "File",
+          "name": "glb_file",
+          "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+        },
+        {
+          "id": "report_file",
+          "type": "File",
+          "name": "report_file",
+          "description": "JSON provenance, quality limits and execution report."
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "retarget_animation",
+      "name": "Retarget animation",
+      "description": "Transfer observed joint directions to a target BVH/JSON skeleton while retaining target bone lengths. Swing retargeting estimates twist; inspect before game import.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "motion_file": {
+            "type": "string",
+            "description": "Source BVH or motion JSON. Absolute local paths are imported automatically into the task.",
+            "minLength": 1,
+            "x-cy-kind": "File"
+          },
+          "skeleton_file": {
+            "type": "string",
+            "description": "Target BVH or skeleton JSON with names, parents, offsets in metres. Absolute local paths are imported automatically into the task.",
+            "minLength": 1,
+            "x-cy-kind": "File"
+          },
+          "joint_mapping": {
+            "type": "object",
+            "description": "Target joint name to source joint name. Empty uses exact names.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {}
+          },
+          "scale": {
+            "type": "number",
+            "description": "Source position scale, including root motion; use 0.01 for centimetres.",
+            "minimum": 0.001,
+            "maximum": 100,
+            "default": 1.0
+          }
+        },
+        "required": [
+          "motion_file",
+          "skeleton_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "motion_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+          },
+          "bvh_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+          },
+          "glb_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "JSON provenance, quality limits and execution report."
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "joints": {
+            "type": "integer"
+          },
+          "duration_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "motion_file",
+          "bvh_file",
+          "glb_file",
+          "report_file",
+          "frames",
+          "fps",
+          "joints",
+          "duration_seconds"
+        ]
+      },
+      "outputs": [
+        {
+          "id": "motion_file",
+          "type": "File",
+          "name": "motion_file",
+          "description": "Versioned skeletal motion JSON, metres/Y-up, XYZW local quaternions."
+        },
+        {
+          "id": "bvh_file",
+          "type": "File",
+          "name": "bvh_file",
+          "description": "BVH skeletal animation, metre offsets, intrinsic ZXY rotations."
+        },
+        {
+          "id": "glb_file",
+          "type": "File",
+          "name": "glb_file",
+          "description": "Self-contained glTF 2.0 animated skin with a bone preview mesh."
+        },
+        {
+          "id": "report_file",
+          "type": "File",
+          "name": "report_file",
+          "description": "JSON provenance, quality limits and execution report."
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "inspect_animation",
+      "name": "Inspect animation",
+      "description": "Read verified motion dimensions, skeleton, FPS, units and provenance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "motion_file": {
+            "type": "string",
+            "description": "BVH or motion JSON to inspect. Absolute local paths are imported automatically into the task.",
+            "minLength": 1,
+            "x-cy-kind": "File"
+          }
+        },
+        "required": [
+          "motion_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "inspect_video",
+      "name": "Inspect source video",
+      "description": "Read actual source dimensions, FPS, duration and planned bounded pose-processing dimensions without running pose inference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "description": "Local source video. Absolute local paths are imported automatically into the task.",
+            "minLength": 1,
+            "x-cy-kind": "File"
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "models_status",
+      "name": "Models and storage",
+      "description": "List exact model packages, local presence, Hub availability, disk free space and download limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "install_model",
+      "name": "Install model",
+      "description": "Explicit bounded, hash-verified model install/reuse. Shared installation uses native CyModelHub. Private is an explicit choice, never an automatic fallback.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Pinned package ID.",
+            "enum": [
+              "pose-lite",
+              "kimodo-soma"
+            ],
+            "default": "pose-lite"
+          },
+          "storage": {
+            "type": "string",
+            "description": "Shared model store or explicit private install.",
+            "enum": [
+              "shared",
+              "private"
+            ],
+            "default": "shared"
+          },
+          "license_accepted": {
+            "type": "boolean",
+            "description": "Personal acknowledgement of the linked model license; never implied by configuration loading.",
+            "default": false
+          },
+          "max_download_bytes": {
+            "type": "integer",
+            "description": "Hard model package download budget in bytes.",
+            "minimum": 1,
+            "maximum": 4294967296,
+            "default": 2147483648
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network",
+        "filesystemExternal"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "register_model_reference",
+      "name": "Reference local model",
+      "description": "Verify every file against the pinned model package and register its persistent directory in place; no weights are copied or imported into a task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Compatible exact model.",
+            "enum": [
+              "pose-lite",
+              "kimodo-soma"
+            ],
+            "default": "pose-lite"
+          },
+          "path": {
+            "type": "string",
+            "description": "Persistent absolute package directory, not an input artifact.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "filesystemExternal"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "check_updates",
+      "name": "Check application update",
+      "description": "Check the configured application GitHub release; never uses an engine repository implicitly.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "stage_update",
+      "name": "Stage application update",
+      "description": "Download and verify the configured application update, ready for restart; preserve data and previous version.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network",
+        "filesystemExternal"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "rollback_update",
+      "name": "Restore previous version",
+      "description": "Stage the previous application version for the next launch; data is preserved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "filesystemExternal"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "configure_updates",
+      "name": "Configure application updates",
+      "description": "Save the application GitHub repository and optional startup checking; no publication is performed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string",
+            "description": "GitHub owner/repository. Empty disables checks.",
+            "default": ""
+          },
+          "check_on_startup": {
+            "type": "boolean",
+            "description": "Check on application startup.",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "filesystemExternal"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "install_kimodo_engine",
+      "name": "Install optional Kimodo engine",
+      "description": "Create a private CPU or CUDA Python environment with pinned inference dependencies. Downloads no model weights, gated encoder, driver or dataset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "PyTorch build to install in the private engine environment.",
+            "enum": [
+              "cpu",
+              "cuda"
+            ],
+            "default": "cpu"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 134217728,
+        "cpuThreads": 1
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network",
+        "filesystemExternal"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    },
+    {
+      "id": "install_kimodo_text_encoder",
+      "name": "Install authorized Llama / LLM2Vec encoder",
+      "description": "Explicit persistent private installation of the pinned Llama 3 base and two LLM2Vec adapters. Uses stored Hugging Face login, verifies hashes and reuses exact shared Hub references when available. No secrets in operation parameters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "license_accepted": {
+            "type": "boolean",
+            "description": "Personally accepted Meta Llama 3 / LLM2Vec terms. Hugging Face access must already be granted.",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "outputs": [],
+      "resourceRequirements": {
+        "ramBytes": 1073741824,
+        "diskBytes": 18253611008,
+        "cpuThreads": 2
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network",
+        "filesystemExternal"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "animation-engine"
+      ]
+    }
+  ],
+  "distributionStatus": "Windows and Linux x64 application; Linux validation is recorded separately. Kimodo uses explicitly installed offline Llama / LLM2Vec weights."
+}

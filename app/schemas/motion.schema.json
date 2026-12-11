@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cytools:animstudio:motion:1",
+  "title": "AnimStudio skeletal motion v1",
+  "type": "object",
+  "properties": {
+    "format": {"const": "cytools-motion"},
+    "schemaVersion": {"const": 1},
+    "units": {"const": "metres"},
+    "upAxis": {"const": "Y"},
+    "fps": {"type": "number", "minimum": 1, "maximum": 240},
+    "skeleton": {
+      "type": "object",
+      "properties": {
+        "names": {"type": "array", "minItems": 1, "maxItems": 256, "uniqueItems": true, "items": {"type": "string"}},
+        "parents": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"type": "integer", "minimum": -1, "maximum": 255}},
+        "offsets": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"$ref": "#/$defs/vec3"}}
+      },
+      "required": ["names", "parents", "offsets"], "additionalProperties": false,
+      "description": "One root at index zero with parent -1; every other parent precedes its child. Arrays have equal joint counts; offsets are local rest translations in metres. The runtime verifies these relational constraints."
+    },
+    "rotations": {
+      "type": "array", "minItems": 1, "maxItems": 18000,
+      "items": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"$ref": "#/$defs/quat"}},
+      "description": "Frame-major local normalized XYZW quaternions. Every frame has the skeleton's joint count. Maximum one million frame/joint pairs."
+    },
+    "root_positions": {"type": "array", "minItems": 1, "maxItems": 18000, "items": {"$ref": "#/$defs/vec3"}, "description": "Absolute root position per frame in metres, same frame count as rotations."},
+    "metadata": {"type": "object"}
+  },
+  "required": ["format", "schemaVersion", "units", "upAxis", "fps", "skeleton", "rotations", "root_positions"],
+  "additionalProperties": false,
+  "$defs": {
+    "vec3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "quat": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}}
+  }
+}

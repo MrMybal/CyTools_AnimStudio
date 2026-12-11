@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "Interface library",
+    "name": "CyUI 1.3.0",
+    "license": "MIT",
+    "url": "https://github.com/MrMybal/CyUI/blob/main/LICENSE"
+  },
+  {
+    "kind": "Engine",
+    "name": "MediaPipe",
+    "license": "Apache-2.0",
+    "url": "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE"
+  },
+  {
+    "kind": "Engine",
+    "name": "Kimodo (optional)",
+    "license": "Apache-2.0",
+    "url": "https://github.com/nv-tlabs/kimodo/blob/e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954/LICENSE"
+  },
+  {
+    "kind": "Model",
+    "name": "MediaPipe Pose Landmarker Lite",
+    "license": "Apache-2.0",
+    "url": "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE"
+  },
+  {
+    "kind": "Model",
+    "name": "Kimodo SOMA RP v1.2",
+    "license": "NVIDIA Open Model License",
+    "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/blob/0e3c89024d896064b6851201373f7834784a386b/LICENSE"
+  },
+  {
+    "kind": "Text encoder base",
+    "name": "Meta Llama 3 8B Instruct — Built with Meta Llama 3",
+    "license": "Meta Llama 3 Community License + Acceptable Use Policy",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/blob/8afb486c1db24fe5011ec46dfbe5b5dccdb575c2/LICENSE"
+  },
+  {
+    "kind": "Text encoder adapters",
+    "name": "McGill LLM2Vec MNTP + supervised (Llama 3)",
+    "license": "MIT adapters / code; the base retains Meta Llama 3 terms",
+    "url": "https://huggingface.co/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp"
+  },
+  {
+    "kind": "Font",
+    "name": "Roboto — Linux interface",
+    "license": "Apache-2.0; original imgui-bundle asset",
+    "url": "https://github.com/pthom/imgui_bundle/tree/main/bindings/imgui_bundle/assets/fonts/Roboto"
+  },
+  {
+    "kind": "Font",
+    "name": "Font Awesome Free — Linux icons",
+    "license": "SIL OFL 1.1 (fonts); full upstream notices included",
+    "url": "https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt"
+  }
+]

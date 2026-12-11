@@ -1,0 +1,17 @@
+CyToolsCore: https://github.com/MrMybal/CyToolsCore
+CyDoc 0.2.0 (offline reader and documentation build only): https://github.com/MrMybal/CyDoc/tree/3d6b2f555d91b30439aafadb7a2377eb0481263e
+CyMCPSDK: https://github.com/MrMybal/CyMCPSDK
+QuickJS-NG 0.18.0, used by optional Code Mode: https://github.com/quickjs-ng/quickjs
+CyInsightLib 0.1.1, used by optional tracing: https://github.com/MrMybal/CyInsightLib
+nlohmann/json 3.12.0: https://github.com/nlohmann/json
+cpp-httplib 0.66.0: https://github.com/yhirose/cpp-httplib
+PicoSHA2: https://github.com/okdshin/PicoSHA2
+CyMCPSDK HTTP uses libcurl: https://curl.se/libcurl/
+The Windows wheel links libcurl 8.23.0 statically with Windows Schannel for TLS.
+The CyModelHub client still links the system Windows HTTP and cryptographic APIs.
+When redistributing libcurl and additional TLS dependencies, retain their notices.
+
+Linux UI: Roboto and Font Awesome Free assets shipped by imgui-bundle 1.92.900.
+https://github.com/pthom/imgui_bundle
+https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt
+See Roboto-Apache-2.0.txt and Font-Awesome-Free-Notices.txt.

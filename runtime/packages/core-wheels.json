@@ -1,0 +1,14 @@
+{
+  "Windows-x64": {
+    "file": "cytools_core-0.15.1-py3-none-win_amd64.whl",
+    "size": 1642671,
+    "sha256": "5e5786318c61af16cf6402c1b9f7ec2e50950200fb10e8a441adaf77e029b0f9",
+    "version": "0.15.1"
+  },
+  "Linux-x64": {
+    "file": "cytools_core-0.15.1-py3-none-linux_x86_64.whl",
+    "size": 1967555,
+    "sha256": "ebbc0032a649b7fbd5a7c8a80e9b06d5cfe407b0546bc9413871d0a9c040dcd1",
+    "version": "0.15.1"
+  }
+}

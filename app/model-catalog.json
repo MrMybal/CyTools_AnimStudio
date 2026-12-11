@@ -1,0 +1,87 @@
+{
+  "pose-lite": {
+    "name": "MediaPipe Pose Landmarker Lite",
+    "repository": "google/mediapipe-pose-landmarker-lite",
+    "revision": "float16-1",
+    "format": "mediapipe-task",
+    "entry": "pose_landmarker_lite.task",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE",
+    "source": "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker",
+    "files": [
+      {
+        "path": "pose_landmarker_lite.task",
+        "size": 5777746,
+        "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+      }
+    ]
+  },
+  "kimodo-soma": {
+    "name": "Kimodo SOMA RP v1.2",
+    "repository": "nvidia/Kimodo-SOMA-RP-v1.2",
+    "revision": "0e3c89024d896064b6851201373f7834784a386b",
+    "format": "safetensors",
+    "entry": "",
+    "license": "NVIDIA Open Model License",
+    "license_url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/blob/0e3c89024d896064b6851201373f7834784a386b/LICENSE",
+    "source": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 10229,
+        "sha256": "11ccdcb47db87ac30b63765b5e5154403026c4fbb52c19919d99d912ec454e19",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/LICENSE"
+      },
+      {
+        "path": "config.yaml",
+        "size": 675,
+        "sha256": "82f1e9f44d0df517d8ebde03d2e9396fd0bf372360714757901c1d97a2626599",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/config.yaml"
+      },
+      {
+        "path": "model.safetensors",
+        "size": 1133177724,
+        "sha256": "fdcef624140a12c0a4840192ce0b75cafb4e73228a893da3864b4a990d3e919e",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/model.safetensors"
+      },
+      {
+        "path": "stats/motion/body/mean.npy",
+        "size": 3040,
+        "sha256": "d42f35f8bb7ef52fdec66ae29c5cf590bd038f4f1aabd2d560d1d0f78663ed6f",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/body/mean.npy"
+      },
+      {
+        "path": "stats/motion/body/std.npy",
+        "size": 3040,
+        "sha256": "965bbad497726ef4e6c46b519827e2cbcb29f974214b25718d20a725b82279ed",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/body/std.npy"
+      },
+      {
+        "path": "stats/motion/global_root/mean.npy",
+        "size": 168,
+        "sha256": "6c110980f9a0386e57a8c186f8eac7f55dc05bade92f44c4b391450ada598da1",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/global_root/mean.npy"
+      },
+      {
+        "path": "stats/motion/global_root/std.npy",
+        "size": 168,
+        "sha256": "fb15aeed7143f5f0754611f0acf5fa5f55d1f6492a49c23e490fc62f7bf11fb0",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/global_root/std.npy"
+      },
+      {
+        "path": "stats/motion/local_root/mean.npy",
+        "size": 160,
+        "sha256": "4c36e8e33d6d51e6c8206ac796a52b7b3a4da7f0dc49ebdbb4f130178e3e9d31",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/local_root/mean.npy"
+      },
+      {
+        "path": "stats/motion/local_root/std.npy",
+        "size": 160,
+        "sha256": "5f57b41f51ced7832cffa81702f6e04d8694e16475c184baec6c8be0e98c8dba",
+        "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/local_root/std.npy"
+      }
+    ],
+    "requirements": "Explicitly installed offline Llama 3 / LLM2Vec base and two adapters, authorized through Hugging Face. No separate service; no generation-time downloads."
+  }
+}

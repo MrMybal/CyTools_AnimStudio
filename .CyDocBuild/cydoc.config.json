@@ -1,0 +1,14 @@
+{
+  "name": "CyTools_AnimStudio",
+  "version": "0.3.0",
+  "defaultLocale": "en",
+  "locales": [
+    { "code": "en", "label": "English" },
+    { "code": "fr", "label": "Français" }
+  ],
+  "homePage": "overview",
+  "content": "manual",
+  "assets": "assets",
+  "out": "../Documentation",
+  "modules": ["image"]
+}
