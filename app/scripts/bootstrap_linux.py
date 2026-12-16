@@ -51,7 +51,8 @@ def main():
     wheel=core_wheel()
     if shutil.disk_usage(ROOT).free<3*1024**3:raise RuntimeError('At least 3 GiB free required for the Linux GUI environment.')
     folder=environment_root();folder.parent.mkdir(parents=True,exist_ok=True)
-    if folder.exists() and not (folder/'pyvenv.cfg').is_file():
+    bundled=(folder/'animstudio-bundled.json').is_file()
+    if folder.exists() and not (folder/'pyvenv.cfg').is_file() and not bundled:
         raise RuntimeError('The Linux runtime directory is not a private virtual environment. Preserve it and choose a fresh application directory.')
     log=ROOT/'data/logs/linux-setup.log';log.parent.mkdir(parents=True,exist_ok=True)
     pulse=None
@@ -60,7 +61,7 @@ def main():
                                 '--text=Installing the private Linux runtime. No models or drivers are installed.'],
                                stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,text=True)
     try:
-        venv.EnvBuilder(with_pip=True,symlinks=True).create(folder)
+        if not bundled:venv.EnvBuilder(with_pip=True,symlinks=True).create(folder)
         temporary=ROOT/'runtime/linux/tmp';temporary.mkdir(parents=True,exist_ok=True)
         env={**os.environ,'PIP_NO_CACHE_DIR':'1','PIP_KEYRING_PROVIDER':'disabled','TMPDIR':str(temporary)}
         command=[str(interpreter()),'-m','pip','install','--disable-pip-version-check','--no-cache-dir',

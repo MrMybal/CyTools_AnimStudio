@@ -1,5 +1,12 @@
 # AnimStudio on Linux x86_64
 
+Release 0.3.0 also provides a CyInstaller offline .run and autonomous portable ZIP.
+These include private CPython 3.11.18; no system Python is required. The source
+archive/bootstrap instructions below apply to development checkouts. Release
+updates use the copy-local `_cyinstall` engine. Its online mode needs anonymously
+readable release assets; the current private repository supports authorized
+offline downloads. See the [release](https://github.com/MrMybal/CyTools_AnimStudio/releases/tag/v0.3.0).
+
 This delivery targets Ubuntu 24.04 x86_64 with Python 3.11 or 3.12. It includes a
 Linux-native CyToolsCore 0.15.1 wheel with CyMCPSDK 0.8.0 and the MIT Model Hub
 client. It does not use a Windows DLL or a Python MCP server.

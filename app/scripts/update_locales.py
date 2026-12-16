@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 APP=Path(__file__).resolve().parents[1]
 translations={
+ 'Updates are managed by this copy of CyInstaller.':'Les mises à jour sont gérées par cette copie de CyInstaller.',
+ 'Online updates require anonymously accessible release assets. Private repositories can distribute offline setups and portable archives.':'Les mises à jour en ligne exigent des fichiers de version accessibles sans connexion. Les dépôts privés peuvent distribuer des installateurs hors ligne et des archives portables.',
+ 'Open CyInstaller update window':'Ouvrir la fenêtre de mise à jour CyInstaller',
  'Help (F1)':'Aide (F1)',
  'Source pixels':'Pixels source','Pose processing':'Traitement des poses',
  'Detected frames':'Images détectées','Copy MCP address':'Copier l’adresse MCP',

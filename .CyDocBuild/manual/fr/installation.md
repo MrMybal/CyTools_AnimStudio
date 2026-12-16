@@ -5,57 +5,47 @@ section: Guide utilisateur
 description: Préparer le Python privé sous Windows ou Linux x64.
 parent: overview
 order: 1
-sourceRevision: 1
+sourceRevision: 2
 ---
 
 ## Premier lancement {#first-launch}
 
-Utilisez un dossier d’application accessible en écriture. Ne mélangez pas les
-environnements Python Windows et Linux. Le dépôt contient les wheels de plateforme
-CyToolsCore 0.15.1 ; les dépendances Python et les modèles facultatifs s’installent
-séparément. Aucun pilote système n’est installé.
+Téléchargez l’installateur Windows x64 ou le .run Linux x64 depuis la
+[release 0.3.0](https://github.com/MrMybal/CyTools_AnimStudio/releases/tag/v0.3.0).
+Lancez-le et choisissez un dossier utilisateur accessible en écriture.
+L’installateur hors ligne inclut l’application et CPython 3.11.18 privé ; aucun
+Python système n’est requis. Lancez CyTools_AnimStudio après installation.
 
-Sous Linux x64, installez Python 3.11 ou 3.12 avec venv et les bibliothèques de
-bureau. La cible est Ubuntu 24.04 ; une session graphique et OpenGL 3.3+ sont requis.
-Depuis le dossier de l’application, lancez :
+Pour une copie portable, téléchargez le ZIP de la bonne plateforme, extrayez toute
+l’archive dans un dossier accessible en écriture et lancez CyTools_AnimStudio.exe
+sous Windows ou ./CyTools_AnimStudio.sh sous Linux. Conservez tous les dossiers
+extraits ensemble. CyInstallerUpdate ouvre la maintenance et les mises à jour de
+cette copie. Réglages, modèles et résultats restent dans data ; l’environnement
+Kimodo facultatif est conservé séparément du runtime géré de l’application.
 
-```sh
-./CyTools_AnimStudio.sh
-```
-
-Le lanceur crée runtime/linux/python et installe les dépendances de l’application.
-Zenity affiche la progression lorsqu’il est disponible. La commande
-`./CyTools_AnimStudio.sh --check-installation` indique les prérequis manquants ;
-`--repair` répare l’environnement privé.
-
-Sous Ubuntu 24.04, un administrateur peut installer les prérequis avec :
+La cible Linux est Ubuntu 24.04 x64 avec une session graphique et OpenGL 3.3+.
+Si l’outil d’extraction perd les droits d’exécution, lancez
+`chmod +x CyTools_AnimStudio.sh` avant l’ouverture. Les bibliothèques système de
+bureau doivent être présentes. Un administrateur peut installer les prérequis Ubuntu :
 
 ```sh
-sudo apt install python3.12-venv libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \
+sudo apt install libcurl4t64 libgl1 libglfw3 libglib2.0-0t64 \
   libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxi6 libsm6 libxext6 zenity
 ```
 
-Sous Windows x64, installez Python 3.11 ou 3.12 et préparez l’environnement privé
-depuis PowerShell dans le dossier de l’application :
-
-```powershell
-py -3.12 -m venv runtime/python
-runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl
-runtime/python/Scripts/python -m pip install -r app/requirements.txt
-./CyTools_AnimStudio.exe
-```
-
-L’exécutable lance l’interpréteur privé. Il ne prépare pas un environnement Windows
-absent. Sous Linux, préférez un système de fichiers natif à un volume Windows monté
-dans WSL pour accélérer l’installation et le chargement des modèles.
+AnimStudio n’installe pas les pilotes système. Préférez un système de fichiers
+Linux natif ; les volumes Windows montés par WSL peuvent ralentir installation et
+chargement des modèles. macOS et les architectures Linux autres que x86_64 ne sont pas proposés.
 
 ## Choisir la suite {#next}
 
-Les préréglages procéduraux fonctionnent après installation des dépendances.
-Pour la génération neuronale ou la capture, poursuivez avec
-[les modèles et licences](doc:models#components). Options permet de sélectionner
-le français, un thème et la taille du texte.
+Les préréglages procéduraux sont disponibles immédiatement. Poursuivez avec
+[les modèles et licences](doc:models#components) pour la capture vidéo ou Kimodo.
+Dépendances d’inférence facultatives et poids des modèles s’installent séparément ;
+l’installateur n’embarque pas les poids Llama soumis à accès. Options règle langue,
+thème et taille du texte.
 
-Conservez app, data, runtime, LICENCES et Documentation avec le lanceur. Exportez
-les résultats souhaités hors des espaces temporaires de tâches. Cette version ne
-propose ni macOS ni les architectures Linux autres que x86_64.
+Conservez app, data, runtime, _cyinstall, LICENCES et Documentation avec le lanceur.
+Pour déplacer une copie portable, fermez-la et déplacez tout son dossier.
+Les lanceurs venv du moteur facultatif sont actualisés pour le Python privé courant,
+sans déplacer les poids ni remplacer les bibliothèques Torch/CUDA installées.

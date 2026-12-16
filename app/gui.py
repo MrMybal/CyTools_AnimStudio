@@ -240,6 +240,14 @@ class Interface:
                 native.text_wrapped(record['name']+' — '+tr(record['local_state']));native.text_disabled(record['path'])
 
     def update_panel(self):
+        from animstudio import cyinstaller
+        if cyinstaller.managed():
+            c.text_dim(tr('Updates are managed by this copy of CyInstaller.'))
+            native.text_wrapped(tr('Online updates require anonymously accessible release assets. Private repositories can distribute offline setups and portable archives.'))
+            if c.button(label('Open CyInstaller update window')):
+                try:cyinstaller.open_window()
+                except Exception as exc:self.error=str(exc)
+            return
         c.text_dim(tr('Application and engine updates have separate sources.'))
         if c.begin_properties('##updates',190):
             c.property(tr('Application GitHub repository'));_,self.repo=native.input_text('##repository',self.repo)

@@ -6,6 +6,7 @@ SYSTEM_PYTHON=""
 for candidate in python3.12 python3.11; do
     if command -v "$candidate" >/dev/null 2>&1; then SYSTEM_PYTHON="$candidate"; break; fi
 done
+if [ -x "$RUNTIME" ]; then SYSTEM_PYTHON="$RUNTIME"; fi
 case "${1-}" in
     --install|--repair|--check-installation)
         action="$1"; shift

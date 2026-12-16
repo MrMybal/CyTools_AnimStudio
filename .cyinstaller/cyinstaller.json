@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "app": {
+    "id": "cy.tools.animstudio",
+    "name": "CyTools_AnimStudio",
+    "publisher": "Cyberalien",
+    "description": {
+      "en": "Skeletal animation from text and single-person video.",
+      "fr": "Animation de squelette depuis du texte et une vidéo avec une personne."
+    },
+    "license": "../LICENSE"
+  },
+  "source": {
+    "github": "MrMybal/CyTools_AnimStudio"
+  },
+  "platforms": {
+    "windows": {
+      "archs": [
+        "x64"
+      ],
+      "min_os": "10.0.17763",
+      "main_executable": "CyTools_AnimStudio.exe"
+    },
+    "linux": {
+      "archs": [
+        "x64"
+      ],
+      "main_executable": "CyTools_AnimStudio.sh"
+    }
+  },
+  "install": {
+    "scopes": [
+      "user"
+    ],
+    "default_scope": "user",
+    "allow_custom_dir": true,
+    "launch_after_install": true
+  },
+  "paths": {
+    "config": "{install_dir}/data/settings",
+    "data": "{install_dir}/data",
+    "cache": "{install_dir}/data/cache",
+    "logs": "{install_dir}/data/logs",
+    "extra": [
+      {
+        "path": "{install_dir}/runtime/kimodo-python",
+        "category": "data"
+      },
+      {
+        "path": "{install_dir}/runtime/linux/kimodo-python",
+        "category": "data"
+      }
+    ]
+  },
+  "portable": {
+    "windows": true,
+    "linux": true,
+    "config": "data/settings",
+    "data": "data",
+    "cache": "data/cache",
+    "logs": "data/logs",
+    "preserve": [
+      "runtime/kimodo-python",
+      "runtime/linux/kimodo-python"
+    ]
+  },
+  "files": {
+    "mutable": []
+  },
+  "prerequisites": [],
+  "update": {
+    "channels": [
+      "stable",
+      "beta"
+    ],
+    "default_channel": "stable",
+    "check_interval_hours": 24,
+    "confirm_startup": false
+  },
+  "signing": {
+    "mode": "github"
+  }
+}

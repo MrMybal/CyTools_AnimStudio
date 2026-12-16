@@ -9,7 +9,7 @@ from cytools_core.transports.cli import run_cli
 from cytools_core.shared_installation import InstallationStorage,register_operations
 from cytools_core.model_hub import register_model_hub
 from animstudio import models
-from animstudio.platforms import interpreter,platform_id
+from animstudio.platforms import interpreter,platform_id,relocate_private_engine
 from animstudio.compute import neural_resources,engine_install_resources
 APP=Path(__file__).resolve().parent; ROOT=APP.parent
 
@@ -20,8 +20,11 @@ class AnimRuntime(Runtime):
         return result
 
 def create_runtime(data_dir,**options):
+    relocate_private_engine(ROOT)
     storage=InstallationStorage(ROOT);storage.apply_environment()
     manifest=load_manifest(APP/'CyTool.json')
+    if platform_id()=='Windows-x64' and (ROOT/'runtime/python/python.exe').is_file():
+        manifest['executable']='runtime/python/python.exe app/tool.py'
     if platform_id()=='Linux-x64':
         manifest['executable']='runtime/linux/python/bin/python app/tool.py'
         manifest['standaloneExecutable']='CyTools_AnimStudio.sh'

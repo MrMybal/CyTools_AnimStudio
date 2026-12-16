@@ -8726,5 +8726,17 @@
   "Help (F1)": {
     "en": "Help (F1)",
     "fr": "Aide (F1)"
+  },
+  "Updates are managed by this copy of CyInstaller.": {
+    "en": "Updates are managed by this copy of CyInstaller.",
+    "fr": "Les mises à jour sont gérées par cette copie de CyInstaller."
+  },
+  "Online updates require anonymously accessible release assets. Private repositories can distribute offline setups and portable archives.": {
+    "en": "Online updates require anonymously accessible release assets. Private repositories can distribute offline setups and portable archives.",
+    "fr": "Les mises à jour en ligne exigent des fichiers de version accessibles sans connexion. Les dépôts privés peuvent distribuer des installateurs hors ligne et des archives portables."
+  },
+  "Open CyInstaller update window": {
+    "en": "Open CyInstaller update window",
+    "fr": "Ouvrir la fenêtre de mise à jour CyInstaller"
   }
 }

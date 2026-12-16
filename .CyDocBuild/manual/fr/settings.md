@@ -5,8 +5,10 @@ section: Guide utilisateur
 description: Enregistrer les configurations, choisir la langue et gérer les mises à jour.
 parent: overview
 order: 6
-sourceRevision: 1
+sourceRevision: 2
 ---
+
+
 
 ## Apparence et configurations {#recipes}
 
@@ -26,18 +28,22 @@ CUDA de PyTorch et ne modifie pas le pilote système.
 
 ## Mises à jour de l’application {#updates}
 
-Dans Mises à jour, indiquez `MrMybal/CyTools_AnimStudio` comme dépôt de l’application.
-La vérification automatique est facultative. Vérifier les mises à jour lit les
-métadonnées des versions applicatives publiées. Un commit de sources n’est pas
-une mise à jour installable. Sans fichiers de version compatibles, aucune mise
-à jour ne peut être préparée.
+Les builds de release utilisent le moteur CyInstaller livré avec cette copie.
+Dans Mises à jour, choisissez Ouvrir la fenêtre de mise à jour CyInstaller.
+Vous pouvez continuer à travailler en lisant la version proposée et choisir
+Plus tard. Enregistrez votre travail lorsque vous acceptez une mise à jour et que
+le gestionnaire demande la fermeture normale de l’application. Le gestionnaire
+vérifie et remplace les fichiers, conserve les données et gère le retour arrière ;
+conservez _cyinstall intact.
 
-Télécharger et préparer la mise à jour vérifie plateforme, identité, ABI,
-dépendances, taille et SHA-256 avant de préparer un ZIP limité à app.
-L’activation a lieu au prochain lancement. Les données et l’application précédente
-sont conservées. Restaurer la version précédente prépare le retour au redémarrage.
-Les fichiers Windows ne peuvent pas mettre à jour Linux.
+Le dépôt est privé. Ses téléchargements exigent un compte GitHub autorisé ; le
+moteur de mise à jour en ligne CyInstaller fait des requêtes anonymes et ne peut
+pas utiliser les fichiers privés. Utilisez l’installateur hors ligne ou le portable
+depuis la page de release. Aucun identifiant d’éditeur n’est stocké dans
+l’application. Les mises à jour en ligne nécessitent des fichiers de version
+accessibles sans connexion GitHub.
 
-Une modification des dépendances exige un environnement privé compatible plutôt
-que le remplacement de l’environnement actif. Conservez séparément les exports
-souhaités avant de changer de version.
+CyInstallerUpdate utilise le même moteur local. Chaque copie portable conserve
+son état et ses données. La fenêtre de maintenance propose un retour arrière
+lorsqu’une ancienne version existe. Conservez les exports souhaités avant de
+changer de version.

@@ -10,7 +10,7 @@
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
       <p><sub>Version</sub><br><a href="VERSION.fr.md"><strong>0.3.0</strong></a><br><strong>EXPÉRIMENTAL</strong></p>
-      <p><a href="https://github.com/MrMybal/CyTools_AnimStudio/archive/refs/heads/main.zip"><strong>Télécharger les sources</strong></a><br><sub>Windows x64 · Linux x64</sub></p>
+      <p><a href="https://github.com/MrMybal/CyTools_AnimStudio/releases/tag/v0.3.0"><strong>Télécharger 0.3.0</strong></a><br><sub>Windows x64 · Linux x64</sub></p>
     </td>
   </tr>
 </table>
@@ -26,8 +26,7 @@ Built with Meta Llama 3.
 >
 > La qualité du mouvement et l’adaptation au personnage final nécessitent une
 > vérification. Consultez les [notes de version et limites connues](VERSION.fr.md).
-> Les sources sont disponibles ; environnements Python et poids des modèles
-> s’installent séparément.
+> Le moteur Kimodo facultatif et les poids des modèles s’installent séparément.
 
 [![Une marche générée dans le lecteur de squelette AnimStudio](assets/screenshots/player-fr.png)](assets/screenshots/player-fr.png)
 
@@ -54,22 +53,20 @@ opérations métier. F1 ouvre le manuel bilingue hors ligne, lisible sans Node.j
 
 ## Installation
 
-Clonez ce dépôt ou téléchargez son ZIP de sources. Conservez tout le dossier.
-Aucune version packagée n’est encore publiée sur GitHub.
+Téléchargez l’installateur hors ligne CyInstaller ou l’archive portable autonome :
 
-**Linux x64 :** Python 3.11/3.12 avec venv, une session graphique, OpenGL 3.3+ et les
-bibliothèques système du [guide Linux](app/Docs/Linux.md). Ubuntu 24.04 / WSL2 a
-servi à la validation. Lancez `./CyTools_AnimStudio.sh` ; il prépare le Python privé
-de l’application.
+| Plateforme | Installer | Portable |
+|---|---|---|
+| Windows x64 | [Setup .exe](https://github.com/MrMybal/CyTools_AnimStudio/releases/download/v0.3.0/CyTools_AnimStudio-0.3.0-win-x64-setup.exe) | [Portable .zip](https://github.com/MrMybal/CyTools_AnimStudio/releases/download/v0.3.0/CyTools_AnimStudio-0.3.0-win-x64-portable.zip) |
+| Linux x64 | [Setup .run](https://github.com/MrMybal/CyTools_AnimStudio/releases/download/v0.3.0/CyTools_AnimStudio-0.3.0-linux-x64-setup.run) | [Portable .zip](https://github.com/MrMybal/CyTools_AnimStudio/releases/download/v0.3.0/CyTools_AnimStudio-0.3.0-linux-x64-portable.zip) |
 
-**Windows x64 :** installez Python 3.11/3.12, puis lancez PowerShell dans ce dossier :
-
-```powershell
-py -3.12 -m venv runtime/python
-runtime/python/Scripts/python -m pip install runtime/packages/cytools_core-0.15.1-py3-none-win_amd64.whl
-runtime/python/Scripts/python -m pip install -r app/requirements.txt
-./CyTools_AnimStudio.exe
-```
+Lancez l’installateur et choisissez un dossier utilisateur accessible en écriture,
+ou extrayez tout le ZIP portable et lancez `CyTools_AnimStudio.exe` /
+`./CyTools_AnimStudio.sh`. Sous Linux, utilisez au besoin
+`chmod +x CyTools_AnimStudio.sh` si l’outil d’extraction perd les droits d’exécution.
+Les deux formats incluent CPython 3.11.18 privé et les dépendances ; aucun Python
+système n’est nécessaire. La cible Linux est Ubuntu 24.04 x64 avec une session
+graphique, OpenGL 3.3+ et les bibliothèques du [guide Linux](app/Docs/Linux.md).
 
 Ouvrez Installation pour Pose Lite ou pour le moteur Kimodo facultatif et ses modèles.
 Kimodo exige le paquet SOMA RP v1.2 complet et **les trois** composants de texte :
@@ -85,6 +82,10 @@ l’aperçu des sources GitHub n’exécute pas le lecteur HTML.
 
 ## Sources, compilation et bibliothèques nécessaires
 
+Un clone de sources exige Python 3.11/3.12. Installez le wheel Core de la bonne
+plateforme, puis `app/requirements.txt` dans un environnement privé. Les versions
+de release incluent cet environnement.
+
 ```sh
 git clone https://github.com/MrMybal/CyTools_AnimStudio.git
 cd CyTools_AnimStudio
@@ -99,6 +100,11 @@ Hugging Face Hub 0.36.0 sont des versions choisies pour l’inférence.
 
 <details>
 <summary>Compiler les lanceurs, paquets et documentation</summary>
+
+Paquets de release : exécutez `app/scripts/package_release.py` sur chaque OS,
+puis `cyinstall release` avec le manifeste `.cyinstaller/cyinstaller.json`, le
+changelog, le payload de plateforme, la version, le dossier de sortie et
+`--no-websetup`. Voir [.cyinstaller/BUILD.md](.cyinstaller/BUILD.md).
 
 Lanceur Windows : utilisez les outils C++ Visual Studio 2022 et
 `app/scripts/build_windows.cmd`. Archive Linux : `python app/scripts/package_linux.py`
@@ -132,6 +138,9 @@ Les notices complètes figurent dans [LICENCES](LICENCES/README.md).
 | [Meta Llama 3](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) | [Community License](LICENCES/Meta-Llama-3.txt) et [AUP](LICENCES/Meta-Llama-3-Use-Policy.md) | Base de texte facultative soumise à accès ; Built with Meta Llama 3 |
 | [LLM2Vec](https://github.com/McGill-NLP/llm2vec), PyTorch, Transformers, PEFT, Hugging Face Hub | MIT/BSD/Apache-2.0 ; [notices des modèles](LICENCES/README.md) et métadonnées installées | Encodeur, adaptateurs et dépendances d’inférence facultatifs ; conditions Meta conservées pour la base |
 | [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc) | [MIT](LICENCES/CyDoc-MIT.txt) et notices générées dans DocData | Lecteur hors ligne ; outillage Node.js réservé à la génération |
+
+| [CyInstaller](https://github.com/MrMybal/CyInstaller) | [MIT et notices des composants](LICENCES/CyInstaller-MIT.txt) | Installateur hors ligne, reçu portable et moteur local de maintenance/mise à jour |
+| [CPython / python-build-standalone](https://github.com/astral-sh/python-build-standalone) | PSF et notices des dépendances incluses dans runtime | Python 3.11.18 privé déplaçable, build 20261215 |
 
 ## Références
 

@@ -1,4 +1,6 @@
 CyToolsCore: https://github.com/MrMybal/CyToolsCore
+CyInstaller 0.1.1 engine: https://github.com/MrMybal/CyInstaller/tree/6026757a0f239acae66dffa23233177b0d38a8c7
+Portable CPython 3.11.18: https://github.com/astral-sh/python-build-standalone/releases/tag/20261215
 CyDoc 0.2.0 (offline reader and documentation build only): https://github.com/MrMybal/CyDoc/tree/3d6b2f555d91b30439aafadb7a2377eb0481263e
 CyMCPSDK: https://github.com/MrMybal/CyMCPSDK
 QuickJS-NG 0.18.0, used by optional Code Mode: https://github.com/quickjs-ng/quickjs

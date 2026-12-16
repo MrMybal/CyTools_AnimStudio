@@ -2,8 +2,8 @@
 
 Statut : **Expérimental**. Windows x64 et Linux x64 ; Ubuntu 24.04 / WSL2 constitue
 l’environnement de validation Linux. Un bureau Linux physique et les autres
-distributions n’ont pas été validés séparément. Aucune version packagée n’est encore
-publiée sur GitHub ; le dépôt fournit sources, lanceurs et wheels Core par plateforme.
+distributions n’ont pas été validés séparément. Les installateurs hors ligne CyInstaller et les ZIP portables autonomes sont
+disponibles dans la [release 0.3.0](https://github.com/MrMybal/CyTools_AnimStudio/releases/tag/v0.3.0).
 
 - Lanceur Linux, préparation du Python privé et CyToolsCore 0.15.1 natif Linux.
 - Interface CyUI anglais/français, lecteur de squelette et inspection statique de maillage.
@@ -24,8 +24,8 @@ estimée et occultations interpolées ; ni doigts ni visage.
 
 Le profil neuronal validé sous Linux utilise l’encodeur sur CPU et le générateur
 sur CUDA. Le parcours entièrement CUDA a été exécuté sous Windows ; la génération
-sémantique entièrement sur CPU et macOS restent non validés. Modèles et environnements
-Python sont des téléchargements séparés. Les mises à jour GitHub exigent des fichiers
+sémantique entièrement sur CPU et macOS restent non validés. Les modèles et le moteur Kimodo facultatif
+sont des téléchargements séparés. Les builds de release incluent CPython privé. Les mises à jour GitHub exigent des fichiers
 de version compatibles ; pousser les sources ne crée pas une mise à jour installable.
 Consultez le [suivi des problèmes](https://github.com/MrMybal/CyTools_AnimStudio/issues)
 pour les anomalies signalées. Ces limites ne signifient pas qu’aucun autre bug n’existe.

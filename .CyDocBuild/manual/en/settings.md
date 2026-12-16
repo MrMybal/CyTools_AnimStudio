@@ -5,8 +5,10 @@ section: User guide
 description: Save recipes, select a language and manage application updates.
 parent: overview
 order: 6
-revision: 1
+revision: 2
 ---
+
+
 
 ## Appearance and recipes {#recipes}
 
@@ -23,15 +25,18 @@ replace PyTorch CUDA libraries or modify the system driver.
 
 ## Application updates {#updates}
 
-In Updates, configure `MrMybal/CyTools_AnimStudio` as the application repository.
-Automatic checking is optional. Check for updates reads published application
-release metadata. A source commit alone is not an installable update. If no
-compatible release assets exist, no update can be staged.
+Release builds use the CyInstaller engine shipped with that specific copy.
+In Updates, choose Open CyInstaller update window. You can continue working while
+reading the proposed version and choose Later. Save your work when you accept an
+update and the manager requests normal application closure. The manager owns
+verification, replacement, data preservation and rollback; keep _cyinstall intact.
 
-Download and stage update verifies platform, identity, ABI, dependencies, size and
-SHA-256 before staging an app-only ZIP. Activation occurs at the next launch.
-Data and the previous application are preserved. Restore previous version stages
-the prior application for restart. Windows assets cannot update Linux.
+The repository is private. Its downloads require an authorized GitHub account;
+CyInstaller's online updater makes anonymous requests and cannot use private release
+assets. Use the offline setup or portable download from the release page.
+No publisher credentials are stored in the application. Online updates become
+available only with anonymously readable application release assets.
 
-Updates to dependencies require a compatible private runtime rather than replacing
-an active environment. Keep wanted exports separately before changing versions.
+The standalone CyInstallerUpdate uses the same local engine. A portable copy
+maintains its own state and data. A maintenance window offers rollback when an
+older application is available. Preserve wanted exports before changing versions.

@@ -8,6 +8,8 @@ under SIL OFL 1.1. Preserve all original notices when redistributing.
 | CyToolsCore | MIT — https://github.com/MrMybal/CyToolsCore |
 | CyUI | MIT — https://github.com/MrMybal/CyUI |
 | CyDoc 0.2.0 | MIT — https://github.com/MrMybal/CyDoc ; full text in CyDoc-MIT.txt, generated reader dependency notices in Documentation/DocData |
+| CyInstaller 0.1.1 | MIT — https://github.com/MrMybal/CyInstaller ; CyInstaller-MIT.txt and CyInstaller-components/ preserve engine dependency notices |
+| Bundled CPython 3.11.18 | PSF and component licenses in the private Python distribution — https://github.com/astral-sh/python-build-standalone/releases/tag/20261215 |
 | MediaPipe and Pose Lite | Apache-2.0 — https://github.com/google-ai-edge/mediapipe and https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker |
 | Kimodo code, optional | Apache-2.0 — https://github.com/nv-tlabs/kimodo |
 | Kimodo SOMA RP v1.2 weights | NVIDIA Open Model License — https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/blob/0e3c89024d896064b6851201373f7834784a386b/LICENSE |

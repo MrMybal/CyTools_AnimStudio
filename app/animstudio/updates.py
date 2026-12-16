@@ -12,6 +12,7 @@ from cytools_core import CyToolError
 from cytools_core.downloads import DownloadManager
 from .models import ROOT,APP
 from .platforms import platform_id
+from . import cyinstaller
 
 TOOL_ID='cy.tools.animstudio';ABI='python311-core0.15'
 
@@ -31,6 +32,7 @@ def read_json_url(url):
     return json.loads(data)
 
 def check():
+    if cyinstaller.managed():return cyinstaller.check()
     repo=settings()['repository']
     if not repo:return {'state':'NotConfigured','message':'Configure the application GitHub repository.'}
     release=read_json_url('https://api.github.com/repos/'+repo+'/releases/latest')
@@ -70,6 +72,7 @@ def extract(archive,destination,metadata):
     return destination/'app'
 
 def stage(release,cancellation=None,progress=None):
+    if cyinstaller.managed():return cyinstaller.stage(cancellation,progress)
     if release.get('state')!='Available':raise CyToolError('UpdateNotConfigured','Configure an application GitHub release repository first.')
     folder=ROOT/'runtime/updates';folder.mkdir(parents=True,exist_ok=True)
     meta=release['metadata']
@@ -97,6 +100,7 @@ def _apply_pending():
     (folder/'rollback.json').write_text(json.dumps({'previous':value['previous']}),encoding='utf-8');pending.unlink()
 
 def apply_pending():
+    if cyinstaller.managed():return cyinstaller.apply_pending()
     if not (ROOT/'runtime/updates/pending.json').is_file():return
     from cytools_core.storage import RuntimeLock
     folder=ROOT/'data/jobs';folder.mkdir(parents=True,exist_ok=True)
@@ -105,6 +109,7 @@ def apply_pending():
     finally:lock.close()
 
 def request_rollback():
+    if cyinstaller.managed():return cyinstaller.schedule('rollback')
     folder=ROOT/'runtime/updates';value=json.loads((folder/'rollback.json').read_text('utf-8'));prev=value['previous']
     if not re.fullmatch('[a-f0-9]{32}',prev) or not (folder/prev).is_dir():raise ValueError('Previous application unavailable.')
     stage_id=uuid.uuid4().hex;stage=folder/stage_id;stage.mkdir()
